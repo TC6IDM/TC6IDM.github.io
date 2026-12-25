@@ -30,3 +30,6 @@ A visitor should understand in five seconds that Claude Code works a GitHub boar
 - The guard answers with one plain sentence, and the hook's own words under it.
 - 97% of the week is said to be one point short of the line, which it was; the sliders show the same line.
 - A lamp can be picked by tapping near it, and on a phone its text stays on screen.
+
+## 2026-12-25, the pick
+- **The owner picked A, signals.** It is `/claude-workflow/` now. `kit/` moved there, and the mock-ups read it from there.

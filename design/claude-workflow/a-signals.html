@@ -240,9 +240,9 @@ footer nav a{font-weight:650;padding:10px 0}
 </div></footer>
 
 <script type="module">
-import { judge } from './kit/verdict.js';
-import { decide, isMerge, isForcePush } from './kit/guard-rules.js';
-import { NIGHT } from './kit/night.js';
+import { judge } from '../../claude-workflow/kit/verdict.js';
+import { decide, isMerge, isForcePush } from '../../claude-workflow/kit/guard-rules.js';
+import { NIGHT } from '../../claude-workflow/kit/night.js';
 const $=id=>document.getElementById(id), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* the signal: UK four-aspect order from the top is yellow, green, yellow, red; both yellows is the first caution */

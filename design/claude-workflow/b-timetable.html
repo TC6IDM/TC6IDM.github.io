@@ -108,9 +108,9 @@ footer nav a{display:inline-block;font-weight:650;padding:10px 0;margin-right:28
 <div class="tool"><label>Five-hour window used: <output id="so">96</output>%<br><input id="s" type="range" min="0" max="100" value="96"></label><p class="out" id="v" role="status"></p></div></div></template>
 <template id="r-week"><div class="rule"><span class="stamp">14:29</span><h2>The week is 97% used. It waits.</h2><p>One point short of the line, it saved its work and stopped. The weekly limit reset at 17:00, and the next commit is at 17:05.</p></div></template>
 <script type="module">
-import { judge } from './kit/verdict.js';
-import { decide } from './kit/guard-rules.js';
-import { NIGHT } from './kit/night.js';
+import { judge } from '../../claude-workflow/kit/verdict.js';
+import { decide } from '../../claude-workflow/kit/guard-rules.js';
+import { NIGHT } from '../../claude-workflow/kit/night.js';
 const $=id=>document.getElementById(id), main=$('main'), at=t=>Date.parse(t+':00Z'), t0=at('2026-12-24T01:00');
 /* Toronto, 24 December: sunrise 07:49, sunset 16:45 */
 const SKY={5:'dawn1',6:'dawn1',7:'dawn2',8:'sunrise',9:'day',10:'day',11:'noon',12:'noon',13:'noon',14:'day',15:'day',16:'dusk',17:'dusk2',18:'dawn1'};
