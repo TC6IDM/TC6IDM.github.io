@@ -1,0 +1,17 @@
+# Multi-MP3 page: directions
+
+2026-12-25. Issue TC6IDM.github.io#15. Two finished pages with the real captures; the owner picks one, and it becomes `/multi-mp3/`.
+
+| | Idea | The live thing | For | Against |
+|---|---|---|---|---|
+| **A, level** (`a-level.html`), recommended | The volume levelling: twelve songs as stacks of 1.5 dB blocks that settle on one line | Level them, hear them, move the target, press a song for its numbers | Understood at a glance, and you can hear it. Nothing else on the site looks like it | The levelling is one feature of several |
+| **B, the folder** (`b-folder.html`) | The page is one of the app's folders: seven numbered files, each in a cover's colours | Move a song's length and watch the match judge change its mind; a player bar moves through the page | Shows more of the app in order | Louder, and the judge takes a moment to read |
+
+## What is real
+- The captures are the current app on an invented library. The run is simulated events through the app's own handler: nothing was downloaded. The covers are decorative art drawn for the demo.
+- `kit.js` holds the app's own rules. The levelling matches its Python in 1,260 cases; the match scores shown match it too (the tie-break for view counts, up to 0.03, is left out).
+- The songs, their loudness and the uploads are invented.
+
+## Set aside
+- "Dark room" and "dense tiles", dealt by the design library: the first is every music app, the second hides what the app does.
+- The word MP3 as a promise: new songs are saved as .m4a by default, so the copy says "songs".

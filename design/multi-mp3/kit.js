@@ -10,12 +10,13 @@
       if(steps>0)steps=Math.min(steps,Math.max(0,Math.floor((PEAK-peak)/STEP)));
       return {steps:steps,limited:steps<want};
     },
-    /* title 0.55, length 0.30, artist 0.15; used only at 0.70 or more (tie-breaks of up to 0.06 left out) */
+    /* title 0.55, length 0.30, artist 0.15; used only at 0.70 or more. c.title is the app's own title score
+       (extra words such as "live" lower it); the tie-break for view counts, up to 0.03, is left out */
     ACCEPT:.70,
     score:function(want,c){
       var diff=Math.abs(want-c.len);
       if(diff>Math.max(12,want*.10))return {score:.3,why:'length off by '+Math.round(diff)+' s'};
-      var dur=diff<=3?1:diff<=8?.8:diff<=15?.5:.2,t=.55+.30*dur+(c.artist?.15:0),why=['title','length ±'+Math.round(diff)+' s',c.artist?'artist':'artist not named'];
+      var dur=diff<=3?1:diff<=8?.8:diff<=15?.5:.2,t=.55*(c.title||1)+.30*dur+(c.artist?.15:0)+(c.official?.03:0),why=['title','length ±'+Math.round(diff)+' s',c.artist?'artist':'artist not named'];
       if(c.other){t-=.25;why.push('by '+c.other);}
       if(c.version){t-=.4;why.push('version: '+c.version);}
       return {score:Math.max(0,Math.min(1,t)),why:why.join(', ')};
