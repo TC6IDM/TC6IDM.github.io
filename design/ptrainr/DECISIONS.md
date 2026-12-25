@@ -29,3 +29,13 @@ Issue: TC6IDM/PTrainer#477. Directions compared at `design/ptrainr/index.html`.
 
 - App Store and Play Store links: none yet; the page links to ptrainr.com until they exist.
 - Android and iOS screenshots: none captured yet.
+
+## Refresh, 2026-12-25 (TC6IDM.github.io#13)
+
+Still direction C, with the owner's notes above kept. What changed and why:
+- Every picture is a new capture of the app as it is now, from a seeded demo account on a local server, invented people only.
+- The coach's side got room: a program with the workout builder over its corner, the check-ins, a client's page, each cropped to be read.
+- The logger moves (one short muted clip, a Pause button, still under reduced motion), beside a superset, an interval and a carry.
+- No two neighbouring sets share a layout. Shadows, the frosted bar, the dashed "coming" buttons, the monospace tags and the entrance fades are gone.
+- The workout summary is shown as what it is, a summary. The larger "workout done" recap is only a mock-up in the product, so it is not here.
+- Three old `phone-*` captures stay in `ptrainr/img/` only because the direction C mock-up loads them.
