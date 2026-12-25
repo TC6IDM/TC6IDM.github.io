@@ -1,6 +1,6 @@
 {
-  "version": "0.38.1",
-  "commit": "c4a4819",
+  "version": "0.39.0",
+  "commit": "83cadeb",
   "prefix": "site",
   "design": false,
   "syncedAt": "2026-12-25",
@@ -35,10 +35,10 @@
     ".claude/tests/sprint.test.mjs": "2816d07a57042aa0",
     ".claude/skills/site-sprint/repo.mjs": "c88a230a0e054bce",
     ".claude/hooks/repo.mjs": "efc1a2745356f4de",
-    ".claude/skills/site-issues/SKILL.md": "cd28906e5a3087bb",
-    ".claude/skills/site-sprint/SKILL.md": "5c20d2d1004e3752",
+    ".claude/skills/site-issues/SKILL.md": "f1f3582b488c2f58",
+    ".claude/skills/site-sprint/SKILL.md": "5c9e9d25668ba3b7",
     ".claude/skills/site-workflow-sync/SKILL.md": "ad9fc0b4e6320018",
     ".claude/skills/site-new-skill/SKILL.md": "ce1eb6ad8c27fc37",
-    ".claude/skills/site-untangle/SKILL.md": "7910b1ea0741e4c8"
+    ".claude/skills/site-untangle/SKILL.md": "8f526b5ccccb234f"
   }
 }

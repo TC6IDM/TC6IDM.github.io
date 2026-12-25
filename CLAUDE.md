@@ -54,6 +54,18 @@ A commit here names the issue it serves (`… (TC6IDM/Ride-The-Bus#41)`). The
 issues are private; their numbers in a public commit message are fine, their
 contents are not.
 
+## The GitHub profile page is looked after from here too
+
+`TC6IDM/TC6IDM` (public; checked out beside this repo) is the owner's GitHub profile: `README.MD` and the pictures
+it shows from `assets/` (wordmark, buttons, tech stack, project screenshots, each in a light and a dark version). It
+has no workflow of its own, on purpose (the owner, 2026-12-25): a session here works on it, the README and the
+assets both, so the profile and this site keep saying and looking the same.
+- Its issues go in this repo, on the Portfolio board.
+- The rules above hold there: nothing private, real captures, published figures, a branch and a PR, ask before each
+  commit and push, the owner merges.
+- **Never edit `Andrew_Tissi_Resume.pdf`**: the owner's job-search repo makes it and updates it there. When it
+  changes, check that the README and this site still agree with it (jobs, dates, degree).
+
 ## How a page is designed: the `site-design` skill
 
 The Ride The Bus overhaul's method (capture, audit, two or three directions as
