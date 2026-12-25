@@ -32,13 +32,14 @@ a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit}
 .title:has(a:hover) h2 a{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em}
 .title p{max-width:28em}
 .fr{display:contents}.fr li{aspect-ratio:4/3;min-width:0}
-.fr button{display:block;width:100%;height:100%;padding:0;border:0;cursor:zoom-in;overflow:hidden;background:var(--c);color:var(--t)}
+.fr button{position:relative;display:block;width:100%;height:100%;padding:0;border:0;cursor:zoom-in;overflow:hidden;background:var(--c);color:var(--t)}
 .fr img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.fr button:hover img{opacity:.86}
+.fr picture{display:contents}.fr button:hover img{opacity:.86}
+.fr button:focus-visible{outline:0}.fr button:focus-visible::after{content:"";position:absolute;inset:0;border:4px solid #fff;box-shadow:inset 0 0 0 4px #000;z-index:1}
 .tx{text-align:left;padding:clamp(14px,1.6vw,28px)!important;font-family:'Archivo',sans-serif;display:flex!important;flex-direction:column;justify-content:space-between;gap:10px}
 .tx b{font-size:clamp(28px,3vw,54px);line-height:.95;font-stretch:115%;font-weight:850;letter-spacing:-.03em}.tx span{font-size:clamp(16px,1.1vw,19px);line-height:1.35}
 .tx.g{background:#22c06c;color:#04130a}.tx.y{background:#ffc21a;color:#171000}.tx.r{background:#c91f28;color:#fff}.tx.k{background:#25323d;color:#fff}
-@media (min-width:1000px){.row{grid-template-columns:2fr repeat(4,minmax(0,1.5fr))}.title{grid-column:auto;padding:22px clamp(18px,1.8vw,32px) 24px var(--m)}.row:nth-child(even){grid-template-columns:repeat(4,minmax(0,1.5fr)) 2fr}.row:nth-child(even) .title{order:2;padding-left:clamp(18px,1.8vw,32px)}.fr li{aspect-ratio:auto;height:clamp(230px,21vw,420px)}}
+@media (min-width:1000px){.row{grid-template-columns:2fr repeat(4,minmax(0,1.5fr))}.title{grid-column:auto;padding:22px clamp(18px,1.8vw,32px) 24px var(--m)}.row:nth-child(even){grid-template-columns:repeat(4,minmax(0,1.5fr)) 2fr}.row:nth-child(even) .title{order:2;padding-left:clamp(18px,1.8vw,32px)}.fr li{aspect-ratio:auto;height:clamp(230px,21vw,420px)}.z1 img{transform:scale(1.32);transform-origin:58% 78%}.z2 img{transform:scale(1.72);transform-origin:50% 12%}}
 dialog{border:0;padding:0;background:var(--c,#111);color:var(--t,#fff);width:min(1100px,94vw);max-height:92svh;overflow:auto}
 dialog::backdrop{background:#000c}
 dialog .big{display:grid;place-items:center}dialog .big img{max-width:100%;max-height:74svh;width:auto;height:auto}dialog .big .tx{width:100%;min-height:46svh;padding:8%!important}dialog .big .tx b{font-size:clamp(48px,8vw,120px)}dialog .big .tx span{font-size:clamp(20px,2vw,28px)}
@@ -51,14 +52,14 @@ dialog button{min-height:44px;min-width:44px;padding:0 14px;border:0;background:
 <main id="sheet">
 <section class="row rtb"><div class="title"><h2><a href="../../ride-the-bus/">Ride The Bus</a></h2><p>A four-guess card game for the Stake Engine platform. In development.</p></div><ul class="fr">
 <li><button type="button" data-cap="The table before a deal, on demo money."><img src="img/rtb-board.webp" alt="The Ride The Bus table: four face-down cards and the guess buttons." loading="lazy" style="object-position:50% 50%"></button></li>
-<li><button type="button" data-cap="The practice round: the Floorman explains one guess at a time."><img src="img/rtb-practice.webp" alt="Two cards turned in a practice round, with a note reading Higher. Right!" loading="lazy"></button></li>
-<li><button type="button" data-cap="Three of the five families in the mode picker."><img src="img/rtb-modes.webp" alt="Second Chance, Classic and Last Stop in the mode picker." loading="lazy"></button></li>
+<li><button type="button" class="z1" data-cap="The practice round: the Floorman explains one guess at a time."><img src="img/rtb-practice.webp" alt="Two cards turned in a practice round, with a note reading Higher. Right!" loading="lazy"></button></li>
+<li><button type="button" class="z2" data-cap="Three of the five families in the mode picker."><img src="img/rtb-modes.webp" alt="Second Chance, Classic and Last Stop in the mode picker." loading="lazy"></button></li>
 <li><button type="button" data-cap="The top of the ladder on a Classic ride, on demo money."><img src="img/rtb-takeover.webp" alt="Four cards fanned over the takeover board." loading="lazy"></button></li></ul></section>
 <section class="row pt"><div class="title"><h2><a href="../../ptrainr/">PTrainr</a></h2><p>A training app for coaches and the people they train, on the web, Android and iOS. In a private pilot.</p></div><ul class="fr">
-<li><button type="button" data-cap="A bench press being logged: warm-up sets, then two new bests."><img src="../../ptrainr/img/app-logger-reps-day.webp" alt="The workout logger with sets ticked green and two gold trophies." loading="lazy" style="object-position:50% 28%"></button></li>
-<li><button type="button" data-cap="A four-week program, as the coach builds it."><img src="../../ptrainr/img/coach-program-day.webp" alt="A program called Strength block laid out by week and day." loading="lazy"></button></li>
-<li><button type="button" data-cap="Weight against a goal, in the Night theme."><img src="../../ptrainr/img/app-progress-night.webp" alt="A falling weight chart with a dashed goal line." loading="lazy" style="object-position:50% 42%"></button></li>
-<li><button type="button" data-cap="Three weekly check-ins, as the coach reads them."><img src="../../ptrainr/img/coach-checkin-coach-day.webp" alt="Weekly check-ins with energy, sleep and training scores." loading="lazy" style="object-position:0 60%"></button></li></ul></section>
+<li><button type="button" data-cap="A bench press being logged: warm-up sets, then two new bests."><picture><source media="(prefers-color-scheme: dark)" srcset="../../ptrainr/img/app-logger-reps-night.webp"><img src="../../ptrainr/img/app-logger-reps-day.webp" alt="The workout logger with sets ticked green and two gold trophies." loading="lazy" style="object-position:50% 28%"></picture></button></li>
+<li><button type="button" data-cap="A four-week program, as the coach builds it."><picture><source media="(prefers-color-scheme: dark)" srcset="../../ptrainr/img/coach-program-night.webp"><img src="../../ptrainr/img/coach-program-day.webp" alt="A program called Strength block laid out by week and day." loading="lazy" style="object-position:0 0"></picture></button></li>
+<li><button type="button" data-cap="Weight against a goal."><picture><source media="(prefers-color-scheme: dark)" srcset="../../ptrainr/img/app-progress-night.webp"><img src="../../ptrainr/img/app-progress-day.webp" alt="A falling weight chart with a dashed goal line." loading="lazy" style="object-position:50% 42%"></picture></button></li>
+<li><button type="button" data-cap="Three weekly check-ins, as the coach reads them."><picture><source media="(prefers-color-scheme: dark)" srcset="../../ptrainr/img/coach-checkin-coach-night.webp"><img src="../../ptrainr/img/coach-checkin-coach-day.webp" alt="Weekly check-ins with energy, sleep and training scores." loading="lazy" style="object-position:0 60%"></picture></button></li></ul></section>
 <section class="row mm"><div class="title"><h2><a href="../multi-mp3/a-level.html">Multi-MP3</a></h2><p>Keeps playlists as tagged songs in a folder, all at one volume. Open source.</p></div><ul class="fr">
 <li><button type="button" data-cap="A playlist playing in the browser. The songs and the cover are invented."><img src="../multi-mp3/img/phone-playlist-light.webp" alt="A playlist with its cover, Play all, and numbered songs." loading="lazy" style="object-position:50% 8%"></button></li>
 <li><button type="button" data-cap="A run in progress, on demo events: one service is waiting out its rate limit."><img src="../multi-mp3/img/live-dark.webp" alt="Four services downloading side by side." loading="lazy" style="object-position:0 0"></button></li>
@@ -76,7 +77,7 @@ dialog button{min-height:44px;min-width:44px;padding:0 14px;border:0;background:
 (function(){
   var D=document.getElementById('big'),box=D.querySelector('.big'),F=[].slice.call(document.querySelectorAll('.fr button')),at=0;
   function show(i){at=(i+F.length)%F.length;var b=F[at],img=b.querySelector('img');D.className=b.closest('.row').className.replace('row','').trim();box.innerHTML='';
-    if(img){var n=new Image();n.src=img.src;n.alt=img.alt;box.appendChild(n);}else{var d=document.createElement('div');d.className=b.className;d.innerHTML=b.innerHTML;box.appendChild(d);}
+    if(img){var n=new Image();n.src=img.currentSrc||img.src;n.alt=img.alt;box.appendChild(n);}else{var d=document.createElement('div');d.className=b.className;d.innerHTML=b.innerHTML;box.appendChild(d);}
     document.getElementById('cap').textContent=b.dataset.cap;}
   F.forEach(function(b,i){b.addEventListener('click',function(){show(i);D.showModal();});});
   D.addEventListener('click',function(e){var d=e.target.dataset&&e.target.dataset.d;if(e.target===D||d==='0')D.close();else if(d)show(at+(+d));});

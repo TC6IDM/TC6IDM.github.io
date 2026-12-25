@@ -56,3 +56,9 @@ Still C, the equation, with B's route bar and blinds. What changed and why:
 - 18 type sizes became 8. The entrance fades are gone; the blinds and the bars, which mean something, stay. The fonts come from this site.
 - Three lines said more than the game does and were corrected: "exactly 96%", tests replaying "every" book (they replay rounds from every one), and the room never reacting before the cards (the Boss may now, by the owner's choice).
 - The playable demo in `play/` is the November build and has no practice round. A new copy is a separate piece of work.
+
+## 2026-12-25, after a fresh review
+- Every clip can be paused: one switch under each, for all of them.
+- The chart's note names the line with the dot, which is true in both colour schemes. "Dark line, pale line" was only true in light.
+- The back-room clip starts at the table, not on the start screen, and its caption says only what it shows.
+- The demo is labelled as an earlier build: it has no practice round yet.

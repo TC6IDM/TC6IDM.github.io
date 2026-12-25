@@ -25,3 +25,8 @@ A visitor should understand in five seconds that Claude Code works a GitHub boar
 - Costs, checkpoints (11:20 at 96%, 14:29 with the week at 97%) and the permission question at 01:34: pull request 270 there.
 - 55 versions since 19 November: the version numbers in the library's own commit subjects, up to 0.40.0.
 - `kit/guard-rules.js` is the hook's file, unchanged. `kit/verdict.js` holds the budget lines without the parts that read usage.
+
+## 2026-12-25, after a fresh review
+- The guard answers with one plain sentence, and the hook's own words under it.
+- 97% of the week is said to be one point short of the line, which it was; the sliders show the same line.
+- A lamp can be picked by tapping near it, and on a phone its text stays on screen.

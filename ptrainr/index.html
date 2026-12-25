@@ -7,6 +7,8 @@
 <meta name="description" content="PTrainr: a training app for coaches and their clients, on the web, Android and iOS. Built by TC6IDM and Bora, alongside Claude Code. In a private pilot.">
 <link rel="icon" href="img/logo.svg">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#edf1f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0e14" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="fonts/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* PTrainr's own identity: its desk, sheets, logo blue and navy, and Atkinson Hyperlegible.
@@ -52,9 +54,8 @@ a{color:inherit;text-underline-offset:.18em}
 .top .wrap{display:flex;align-items:center;gap:clamp(12px,3vw,36px);height:var(--bar-h)}
 .id{display:flex;align-items:center;gap:10px;flex:none}
 .id img{width:34px;height:34px}
-.id span{display:grid;line-height:1.1}
-.id .name{font-weight:700;font-size:19px;text-decoration:none;padding:3px 0 1px}
-.id .by{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:3px 0 6px}
+.id .name{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:19px;text-decoration:none}
+.id .by{display:flex;align-items:center;min-height:44px;padding:0 6px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:none}
 .id .by:hover{color:var(--accent)}
 .sets{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
 .sets b{font-size:15px;white-space:nowrap}
@@ -62,10 +63,11 @@ a{color:inherit;text-underline-offset:.18em}
 .track i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .3s ease-out}
 .track i.all{background:var(--done)}
 .toggle{flex:none;font:650 15px var(--sans);color:var(--ink);background:var(--desk);border:0;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
-@media (max-width:520px){.sets .long{display:none}.toggle{padding:8px 10px}}
+@media (max-width:520px){.sets .long{display:none}.sets b{font-size:14px}.toggle{padding:8px 10px}.id{gap:4px}.id .name{gap:7px;font-size:18px}}
 
 /* hero: very large type over a drifting wall of the app's own screens */
 .hero{position:relative;overflow:hidden;background:var(--hero);color:var(--hero-ink);padding:clamp(150px,34vw,300px) 0 clamp(28px,5vw,56px)}
+@media (min-width:820px){.hero{padding-top:min(300px,22svh)!important}.hero h1{font-size:min(13.5vw,190px,17svh)!important}}
 .hero h1{position:relative;z-index:2;font-size:clamp(52px,13.5vw,190px);line-height:.9;letter-spacing:-.04em;font-weight:800;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--hero-accent)}
 .hero .lede{position:relative;z-index:2;font-size:clamp(18px,1.8vw,23px);max-width:31em;margin-top:22px;color:var(--hero-ink-2)}
@@ -77,7 +79,7 @@ a{color:inherit;text-underline-offset:.18em}
 .row{display:flex;gap:14px;width:max-content;animation:drift 70s linear infinite}
 .row:nth-child(2){animation-direction:reverse;animation-duration:90s}
 .row img{width:clamp(120px,15vw,210px);border-radius:16px}
-@keyframes drift{to{transform:translateX(-50%)}}
+@keyframes drift{to{transform:translateX(calc((-100% - 14px)/3))}}.still .row{animation-play-state:paused}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--hero) 30%,transparent 85%);z-index:1}
 
 /* the six sets */
@@ -138,7 +140,8 @@ footer a:hover{color:var(--sky)}
 footer p{margin:6px 0 0;color:#c9d2f2;font-size:16px}
 footer :focus-visible{outline-color:var(--sky)}
 
-@media (prefers-reduced-motion:reduce){.row{animation:none}*,*::before,*::after{transition-duration:.01ms!important}}
+.cta .hold{margin:0}
+@media (prefers-reduced-motion:reduce){.row{animation:none}.cta .hold{display:none}*,*::before,*::after{transition-duration:.01ms!important}}
 @media (min-width:820px){
   .set .wrap.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px)}
   .set .wrap.two.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
@@ -158,10 +161,10 @@ footer :focus-visible{outline-color:var(--sky)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <div class="id">
-    <a href="#top" aria-label="PTrainr, top of page"><img src="img/logo.svg" width="34" height="34" alt=""></a>
-    <span><a class="name" href="#top">PTrainr</a><a class="by" href="../">TC6IDM</a></span>
+    <a class="name" href="#top"><img src="img/logo.svg" width="34" height="34" alt="">PTrainr</a>
+    <a class="by" href="../">TC6IDM</a>
   </div>
-  <div class="sets" role="status"><b><span class="num" id="count">0</span> of 6 <span class="long">sets </span>done</b><div class="track"><i id="fill"></i></div></div>
+  <div class="sets"><b><span class="num" id="count">0</span> of 6 <span class="long">sets </span>done</b><div class="track"><i id="fill"></i></div></div>
   <button class="toggle" type="button" id="toggle">Night</button>
 </div></header>
 
@@ -172,9 +175,10 @@ footer :focus-visible{outline-color:var(--sky)}
     <div class="row" data-wall="check-in barcode logger-cardio exercises appearance logger-superset logger-carry progress"></div>
   </div>
   <h1>Written by the coach. <em>Done by you.</em></h1>
-  <p class="lede">PTrainr is a training app for coaches and the people they train. One plan, two sides of it, every set accounted for.</p>
+  <p class="lede">PTrainr is a training app for coaches and the people they train. The coach writes the plan; the client logs every set against it.</p>
   <div class="cta">
     <a class="btn" href="https://www.ptrainr.com">Open ptrainr.com</a>
+    <button class="hold" type="button" data-hold>Pause the motion</button>
   </div>
   <p class="facts">On the web, Android and iOS, in 19 languages. In a private pilot; the App Store and Google Play pages are on their way.</p>
 </div></div>
@@ -189,7 +193,7 @@ footer :focus-visible{outline-color:var(--sky)}
   <div class="split"><div><p class="n"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Set 2 of 6</p><h2>The client ticks it off, one-handed.</h2></div>
   <p>Targets arrive filled in, in the coach's blue. A tick logs the set as written; a different number replaces it. Then the rest timer starts by itself, and a new best turns into a trophy.</p></div>
   <div class="strip">
-    <figure><div class="p" id="clip"><video class="day" muted loop playsinline preload="none" poster="img/ticking-day.webp" width="390" height="844" aria-label="Three bench press sets ticked one after another. Each turns green, earns a gold trophy for a new best, and starts the rest timer."><source src="img/ticking-day.webm" type="video/webm"><source src="img/ticking-day.mp4" type="video/mp4"></video><video class="night" muted loop playsinline preload="none" poster="img/ticking-night.webp" width="390" height="844" aria-label="Three bench press sets ticked one after another. Each turns green, earns a gold trophy for a new best, and starts the rest timer."><source src="img/ticking-night.webm" type="video/webm"><source src="img/ticking-night.mp4" type="video/mp4"></video></div><figcaption>Reps, weight and effort</figcaption><button class="hold" type="button" id="hold">Pause</button></figure>
+    <figure><div class="p" id="clip"><video class="day" muted loop playsinline preload="none" poster="img/ticking-day.webp" width="390" height="844" aria-label="Three bench press sets ticked one after another. Each turns green, earns a gold trophy for a new best, and starts the rest timer."><source src="img/ticking-day.webm" type="video/webm"><source src="img/ticking-day.mp4" type="video/mp4"></video><video class="night" muted loop playsinline preload="none" poster="img/ticking-night.webp" width="390" height="844" aria-label="Three bench press sets ticked one after another. Each turns green, earns a gold trophy for a new best, and starts the rest timer."><source src="img/ticking-night.webm" type="video/webm"><source src="img/ticking-night.mp4" type="video/mp4"></video></div><figcaption>Reps, weight and effort</figcaption><button class="hold" type="button" data-hold>Pause the motion</button></figure>
     <figure><div class="p"><img class="day" src="img/app-logger-superset-day.webp" width="640" height="1386" alt="A superset: dumbbell bench press marked A1 and single-arm row marked A2, three of twelve sets done." loading="lazy"><img class="night" src="img/app-logger-superset-night.webp" width="640" height="1386" alt="A superset: dumbbell bench press marked A1 and single-arm row marked A2, three of twelve sets done." loading="lazy"></div><figcaption>Supersets, back to back</figcaption></figure>
     <figure><div class="p"><img class="day" src="img/app-logger-cardio-day.webp" width="640" height="1386" alt="Rowing intervals: six rounds of two minutes, two done, the third counting down with 1:55 left." loading="lazy"><img class="night" src="img/app-logger-cardio-night.webp" width="640" height="1386" alt="Rowing intervals: six rounds of two minutes, two done, the third counting down with 1:55 left." loading="lazy"></div><figcaption>Intervals that count down</figcaption></figure>
     <figure><div class="p"><img class="day" src="img/app-logger-carry-day.webp" width="640" height="1386" alt="A farmer carry by weight and distance, 32 kg for 40 metres, then a plank held against a timer with 38 seconds left." loading="lazy"><img class="night" src="img/app-logger-carry-night.webp" width="640" height="1386" alt="A farmer carry by weight and distance, 32 kg for 40 metres, then a plank held against a timer with 38 seconds left." loading="lazy"></div><figcaption>Carries by distance, holds by time</figcaption></figure>
@@ -205,7 +209,7 @@ footer :focus-visible{outline-color:var(--sky)}
 <section class="set desk" data-set><div class="wrap mid">
   <div><p class="n"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Set 4 of 6</p><h2>Progress you can see.</h2>
   <p>Weight, waist, body fat and any measurement a client adds, each charted against a goal. After a workout, a summary compares it with the last time and lists every new best.</p></div>
-  <div class="p"><img class="day" src="img/app-progress-day.webp" width="640" height="1386" alt="A weight chart falling from 82.5 to 79.2 kg since October, with a dashed line at the goal of 78 kg." loading="lazy"><img class="night" src="img/app-progress-night.webp" width="640" height="1386" alt="A weight chart falling from 82.5 to 79.2 kg since October, with a dashed line at the goal of 78 kg." loading="lazy"></div>
+  <div class="p"><img class="day" src="img/app-progress-day.webp" width="640" height="1386" alt="A weight chart falling from 82.4 to 79.2 kg since October, with a dashed line at the goal of 78 kg." loading="lazy"><img class="night" src="img/app-progress-night.webp" width="640" height="1386" alt="A weight chart falling from 82.4 to 79.2 kg since October, with a dashed line at the goal of 78 kg." loading="lazy"></div>
   <div class="p"><img class="day" src="img/app-recap-day.webp" width="640" height="1386" alt="A workout summary: 47 minutes, 13 sets, 4,945 kg lifted against 4,253 kg last time, and two new bests." loading="lazy"><img class="night" src="img/app-recap-night.webp" width="640" height="1386" alt="A workout summary: 47 minutes, 13 sets, 4,945 kg lifted against 4,253 kg last time, and two new bests." loading="lazy"></div>
 </div></section>
 
@@ -218,14 +222,14 @@ footer :focus-visible{outline-color:var(--sky)}
 <section class="set sheet" data-set><div class="wrap two rev">
   <div><p class="n"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Set 6 of 6</p><h2>The whole week, both sides.</h2>
   <p>The client sees what is due and what is done. The coach sees the same week on that client's page. Subscribe once and it shows up in Google or Apple Calendar too.</p></div>
-  <div class="pair"><div class="pane"><img class="day" src="img/coach-client-day.webp" width="690" height="900" alt="The coach's page for client Jordan Lee: 8 workouts done, 6 coming up, and the next ones listed by day." loading="lazy"><img class="night" src="img/coach-client-night.webp" width="690" height="900" alt="The coach's page for client Jordan Lee: 8 workouts done, 6 coming up, and the next ones listed by day." loading="lazy"></div><div class="p"><img class="day" src="img/app-calendar-day.webp" width="640" height="1386" alt="The client's week of 20 to 26 December, each workout marked in progress, completed or assigned." loading="lazy"><img class="night" src="img/app-calendar-night.webp" width="640" height="1386" alt="The client's week of 20 to 26 December, each workout marked in progress, completed or assigned." loading="lazy"></div></div>
+  <div class="pair"><div class="pane"><img class="day" src="img/coach-client-day.webp" width="690" height="868" alt="The coach's page for client Jordan Lee: 8 workouts done, 6 coming up, and the next ones listed by day." loading="lazy"><img class="night" src="img/coach-client-night.webp" width="690" height="868" alt="The coach's page for client Jordan Lee: 8 workouts done, 6 coming up, and the next ones listed by day." loading="lazy"></div><div class="p"><img class="day" src="img/app-calendar-day.webp" width="640" height="1386" alt="The client's week of 20 to 26 December, each workout marked in progress, completed or assigned." loading="lazy"><img class="night" src="img/app-calendar-night.webp" width="640" height="1386" alt="The client's week of 20 to 26 December, each workout marked in progress, completed or assigned." loading="lazy"></div></div>
 </div></section>
 
 <section class="also"><div class="wrap">
   <h2>Also in the app</h2>
   <ul>
     <li><b>The same screens everywhere.</b> The website, the Android app and the iOS app match, screen for screen.</li>
-    <li><b>Day, Night and five colours.</b> It follows the phone, or the person.</li>
+    <li><b>Day, Night and five colours.</b> It follows the phone's setting, or the one you choose.</li>
     <li><b>19 languages,</b> two of them right to left.</li>
     <li><b>Private by default.</b> A coach sees meals and measurements only while the client shares them.</li>
     <li><b>Works with no signal.</b> Sets and meals logged offline go up when the phone is back online.</li>
@@ -248,33 +252,34 @@ document.documentElement.classList.add('js');
   /* Day and Night: follows the device until pressed */
   var toggle=document.getElementById('toggle');
   function dark(){return root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
-  function label(){toggle.textContent=dark()?'Day':'Night';toggle.setAttribute('aria-label','Switch to the '+(dark()?'Day':'Night')+' theme');}
+  var bars=[].slice.call(document.querySelectorAll('meta[name=theme-color]')),own=bars.map(function(m){return m.content;});
+  function label(){bars.forEach(function(m,i){m.content=root.dataset.theme?own[dark()?1:0]:own[i];});toggle.textContent=dark()?'Day':'Night';toggle.setAttribute('aria-label','Switch to the '+(dark()?'Day':'Night')+' theme');}
   label(); toggle.addEventListener('click',function(){root.dataset.theme=dark()?'light':'dark';label();});
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',label);
 
-  /* the wall: each row's screens twice over so the drift loops without a seam, in both themes */
+  /* the wall: each row's screens three times over so the drift loops without a seam, on a wide screen too, in both themes */
   [].forEach.call(document.querySelectorAll('[data-wall]'),function(row){
     var names=row.dataset.wall.split(' ');
-    row.innerHTML=names.concat(names).map(function(n){
+    row.innerHTML=names.concat(names,names).map(function(n){
       return '<img class="day" src="img/app-'+n+'-day.webp" width="640" height="1386" alt="" loading="lazy"><img class="night" src="img/app-'+n+'-night.webp" width="640" height="1386" alt="" loading="lazy">';
     }).join('');
   });
 
   /* the moving logger: plays while it is on screen, in the theme that shows, unless paused or motion is unwelcome */
-  var clip=document.getElementById('clip'),hold=document.getElementById('hold'),vids=[].slice.call(clip.querySelectorAll('video')),seen=false,want=!rm.matches;
-  function play(){vids.forEach(function(v){var on=want&&seen&&getComputedStyle(v).display!=='none';if(on){var q=v.play();if(q)q.catch(function(){});}else v.pause();});hold.textContent=want?'Pause':'Play';}
-  hold.addEventListener('click',function(){want=!want;play();});
+  var clip=document.getElementById('clip'),hold=[].slice.call(document.querySelectorAll('[data-hold]')),vids=[].slice.call(clip.querySelectorAll('video')),seen=false,want=!rm.matches;
+  function play(){vids.forEach(function(v){var on=want&&seen&&getComputedStyle(v).display!=='none';if(on){var q=v.play();if(q)q.catch(function(){});}else v.pause();});hold.forEach(function(b){b.textContent=want?'Pause the motion':'Play the motion';});root.classList.toggle('still',!want);}
+  hold.forEach(function(b){b.addEventListener('click',function(){want=!want;play();});});
   new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;play();},{threshold:.25}).observe(clip);
   toggle.addEventListener('click',play);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',play);play();
 
-  /* a set is done once its end has been on screen */
+  /* a set is done once its middle has been on screen, while its tick can still be seen */
   var sets=[].slice.call(document.querySelectorAll('[data-set]')),count=document.getElementById('count'),fill=document.getElementById('fill');
   function update(){var n=sets.filter(function(s){return s.classList.contains('done');}).length;count.textContent=n;fill.style.transform='scaleX('+n/sets.length+')';fill.classList.toggle('all',n===sets.length);}
   var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
     var set=e.target.parentNode;set.classList.add('done');
     var tick=set.querySelector('.tick');if(!rm.matches){tick.classList.add('pop');setTimeout(function(){tick.classList.remove('pop');},180);}
     sio.unobserve(e.target);update();});});
-  sets.forEach(function(set){var mark=document.createElement('span');mark.style.cssText='display:block;height:1px;margin-top:-1px';set.appendChild(mark);sio.observe(mark);});
+  sets.forEach(function(set){var mark=document.createElement('span');mark.style.cssText='position:absolute;top:50%;left:0;width:1px;height:1px';set.style.position='relative';set.appendChild(mark);sio.observe(mark);});
   update();
 })();
 </script>

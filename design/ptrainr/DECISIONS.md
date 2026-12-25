@@ -39,3 +39,9 @@ Still direction C, with the owner's notes above kept. What changed and why:
 - No two neighbouring sets share a layout. Shadows, the frosted bar, the dashed "coming" buttons, the monospace tags and the entrance fades are gone.
 - The workout summary is shown as what it is, a summary. The larger "workout done" recap is only a mock-up in the product, so it is not here.
 - Three old `phone-*` captures stay in `ptrainr/img/` only because the direction C mock-up loads them.
+
+## 2026-12-25, after a fresh review
+- The headline, the description and the button fit on a laptop's first screen.
+- The wall of screens fills a 1920 screen and can be paused, with the clip, from one button.
+- A set is ticked at its middle, not its end, so the tick is seen.
+- The demo workout "Sunday easy run" fell on a Saturday: renamed "Easy run" in the demo data, and the calendar taken again.

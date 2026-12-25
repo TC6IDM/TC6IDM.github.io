@@ -15,7 +15,7 @@ a{color:inherit;text-underline-offset:.2em}button,input{font:inherit;color:inher
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:9}
 h1,h2{font-weight:800;font-size:var(--xl);line-height:.92;letter-spacing:-.045em;text-wrap:balance}
 .clip{position:relative}.clip .d{display:none}@media (prefers-color-scheme:dark){.clip .l{display:none}.clip .d{display:block}}
-.clip button{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:650;cursor:pointer}
+.clip button:focus-visible{outline-color:var(--ink);box-shadow:0 0 0 3px var(--bg)}.clip button{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:650;cursor:pointer}
 
 .file:last-child{padding-bottom:150px}
 h1,h2{font-size:clamp(34px,6.1vw,104px);overflow-wrap:break-word}
@@ -49,8 +49,8 @@ h1,h2{font-size:clamp(34px,6.1vw,104px);overflow-wrap:break-word}
 .player button:hover:not(:disabled){background:var(--bg);color:var(--ink)}.player button:disabled{opacity:.35;cursor:default}
 .player svg{width:24px;height:24px;fill:currentColor}
 .player .t{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
-.player .bar{position:absolute;left:0;right:0;top:0;height:6px;background:var(--soft)}
-.player .bar i{display:block;height:100%;background:#d5263c;transform-origin:left;transform:scaleX(0)}
+.player .bar{position:absolute;left:0;right:0;top:0;height:6px;background:#8a877f}
+.player .bar i{display:block;height:100%;background:var(--bg);transform-origin:left;transform:scaleX(0)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -62,7 +62,7 @@ h1,h2{font-size:clamp(34px,6.1vw,104px);overflow-wrap:break-word}
 <div class="in r"><div><p>A playlist, an album, a channel, a single song. Switch one off without losing it, pick a speed, and press Download. No accounts and no keys.</p><p>Every run after the first only fetches what is missing, and a song in three playlists is downloaded once.</p></div><div class="ph"><picture><source media="(prefers-color-scheme: dark)" srcset="img/phone-links-dark.webp"><img src="img/phone-links-light.webp" width="640" height="1386" loading="lazy" alt="The Links tab on a phone: playlists with switches, each marked up to date or with songs to do, and a Download button."></picture></div></div></section>
 
 <section class="file" data-f="(0002) Four at once" style="--bgc:#f2613a;--fg:#1c0d06"><h2><span class="n">(0002)</span> Four at once<span class="x">.m4a</span></h2>
-<div class="in r"><div><p>The four services run side by side, each at its own pace. Ten clean songs in a row and a service goes one song a minute faster. Told it is going too fast, it halves its pace, waits, and climbs again.</p><p>In this run, with demo events and an invented library, SoundCloud is sitting out its limit while the others carry on.</p></div><div class="shot"><div class="clip" data-clip><video class="l" muted loop playsinline preload="none" width="1280" height="800" poster="img/live-light.webp" aria-label="A run in progress: four services download at once while one counts down its rate limit."><source src="img/live-light.webm" type="video/webm"><source src="img/live-light.mp4" type="video/mp4"></video><video class="d" muted loop playsinline preload="none" width="1280" height="800" poster="img/live-dark.webp" aria-label="A run in progress: four services download at once while one counts down its rate limit."><source src="img/live-dark.webm" type="video/webm"><source src="img/live-dark.mp4" type="video/mp4"></video><button type="button">Pause</button></div></div></div></section>
+<div class="in r"><div><p>The four services run side by side. Apple Music shares YouTube's pace; the others keep their own. Ten clean songs in a row and a service goes one song a minute faster. Told it is going too fast, it halves its pace, waits, and climbs again.</p><p>In this run, with demo events and an invented library, SoundCloud is sitting out its limit while Spotify carries on.</p></div><div class="shot"><div class="clip" data-clip><video class="l" muted loop playsinline preload="none" width="1280" height="800" poster="img/live-light.webp" aria-label="A run in progress: SoundCloud counts down its rate limit while Spotify downloads."><source src="img/live-light.webm" type="video/webm"><source src="img/live-light.mp4" type="video/mp4"></video><video class="d" muted loop playsinline preload="none" width="1280" height="800" poster="img/live-dark.webp" aria-label="A run in progress: SoundCloud counts down its rate limit while Spotify downloads."><source src="img/live-dark.webm" type="video/webm"><source src="img/live-dark.mp4" type="video/mp4"></video><button type="button">Pause</button></div></div></div></section>
 
 <section class="file" data-f="(0003) The right song" style="--bgc:#efddc5;--fg:#38231a"><h2><span class="n">(0003)</span> The right song<span class="x">.m4a</span></h2>
 <div class="in r"><div class="want"><label for="len">Looking for "Velvet Rain" by Mara Ellis, <output id="lo">3:24</output> long</label><input id="len" type="range" min="150" max="270" step="1" value="204"><p id="v" role="status"></p><p>Spotify and Apple Music name a song; the app has to find it. Results are scored on title, length and artist, and nothing under 0.70 is used. Move the length and watch who gets picked.</p></div><ol class="judge" id="judge"></ol></div></section>
@@ -96,7 +96,7 @@ h1,h2{font-size:clamp(34px,6.1vw,104px);overflow-wrap:break-word}
   var F=[].slice.call(document.querySelectorAll('[data-f]')),pb=document.getElementById('pb'),pt=document.getElementById('pt'),prev=document.getElementById('prev'),next=document.getElementById('next'),at=0,q=false;
   function place(){q=false;at=0;var line=innerHeight*.35;F.forEach(function(f,i){if(f.getBoundingClientRect().top<=line)at=i;});
     if(scrollY>=document.documentElement.scrollHeight-innerHeight-2)at=F.length-1;
-    var b=F[at].getBoundingClientRect(),p=Math.min(1,Math.max(0,(line-b.top)/b.height));pb.style.transform='scaleX('+p+')';pt.textContent=F[at].dataset.f+(at?'.m4a':'');prev.disabled=at===0;next.disabled=at===F.length-1;}
+    var h=document.documentElement,p=Math.min(1,Math.max(0,h.scrollTop/(h.scrollHeight-h.clientHeight)));pb.style.transform='scaleX('+p+')';pt.textContent=F[at].dataset.f+(at?'.m4a':'');prev.disabled=at===0;next.disabled=at===F.length-1;}
   function go(d){var i=Math.min(F.length-1,Math.max(0,at+d));if(i)F[i].scrollIntoView();else scrollTo(0,0);}
   prev.addEventListener('click',function(){go(-1);});next.addEventListener('click',function(){go(1);});
   addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(place);}},{passive:true});addEventListener('resize',place);place();

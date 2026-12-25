@@ -15,3 +15,8 @@
 ## Set aside
 - "Dark room" and "dense tiles", dealt by the design library: the first is every music app, the second hides what the app does.
 - The word MP3 as a promise: new songs are saved as .m4a by default, so the copy says "songs".
+
+## 2026-12-25, after a fresh review
+- Blocks are counted from the chosen level, so only a song held back by its loudest moment stops short of the line.
+- The text about a run says what the clip shows, and that Apple Music shares YouTube's pace, as the app does.
+- The pages describe the app as it is in its open pull request (Multi-MP3#270): Apple Music and m4a files. Publish the picked page after that one is merged.

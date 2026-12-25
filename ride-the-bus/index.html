@@ -47,12 +47,12 @@ a:hover{color:var(--accent)}
 /* the route: five stops and a bus that rides them with the scroll */
 .route{position:sticky;top:0;z-index:6;background:var(--bar);border-bottom:1px solid var(--bar-edge)}
 .route .wrap{display:flex;align-items:stretch;gap:clamp(10px,3vw,40px);height:var(--bar-h)}
-.route .home{display:flex;align-items:center;gap:10px;white-space:nowrap;padding:0 2px}
+.route .home{display:flex;align-items:center;gap:10px;white-space:nowrap;padding:0 2px;min-height:44px;color:inherit;text-decoration:none}
 .route .home img{width:40px;height:40px;flex:none}
 .route .home span{display:grid;line-height:1.15}
 .route .home b{font-weight:800}
-.route .home a{font-size:var(--t-nav);font-weight:600;color:var(--ink-2);text-decoration:none;padding:4px 0}
-.route .home a:hover{color:var(--ink)}
+.route .home .by{font-size:var(--t-nav);font-weight:600;color:var(--ink-2)}
+.route .home:hover .by{color:var(--ink)}
 @media (max-width:700px){.route .home b{display:none}}
 .line{position:relative;flex:1;min-width:0}
 .line ol{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:100%}
@@ -83,14 +83,15 @@ h2{margin:0 0 22px;font:900 var(--t-xl)/.95 var(--display);letter-spacing:-.01em
 .hero{display:grid;gap:28px 48px;padding-top:clamp(28px,4vw,64px);align-items:end}
 .hero h1{font:900 clamp(60px,17vw,96px)/.86 var(--display);letter-spacing:-.03em;margin:0}
 .hero p.what{margin:22px 0 0;font-size:var(--t-l);line-height:1.2;font-weight:600;letter-spacing:-.02em;max-width:24ch}
-.hero p.try{margin:20px 0 0}.hero p.try a{display:inline-block;font-weight:800;padding:10px 18px;background:var(--ink);color:var(--ground);text-decoration:none}.hero p.try span{display:inline-block;margin-left:10px;color:var(--ink-2);font-size:var(--t-s)}
+.hero p.try{margin:20px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.hero p.try a{display:inline-block;font-weight:800;padding:10px 18px;background:var(--ink);color:var(--ground);text-decoration:none}.hero p.try span{color:var(--ink-2);font-size:var(--t-s)}
 .hero p.state{margin:14px 0 0;color:var(--ink-2);max-width:34ch}
 .hero figure{margin:0}
 @media (min-width:1000px){
   .hero{grid-template-columns:4fr 7fr;align-items:center}
-  .hero h1{font-size:clamp(96px,10.4vw,176px);line-height:.88}
+  .hero h1{font-size:min(clamp(80px,10.4vw,176px),13.5svh);line-height:.88}
   .hero h1 span{display:block}
 }
+.pz{display:block;font:650 var(--t-s) var(--body);min-height:44px;padding:0;margin:0;border:0;background:none;color:var(--ink-2);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}.pz[hidden]{display:none}.pz:hover{color:var(--ink)}
 .hero video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
 figcaption{font-size:var(--t-s);line-height:1.45;color:var(--ink-2);padding-top:10px;max-width:72ch}
 
@@ -131,7 +132,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0;cursor
 .seg{display:inline-flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .ctl .lbl{display:block;font-weight:800;margin-bottom:2px}
 .plot svg{width:100%;height:auto;display:block}
-.plot .ax{fill:var(--ink-2);font:600 14px var(--body)}
+.plot .ax{fill:var(--ink-2);font:600 14px var(--body)}@media (max-width:640px){.plot .ax{font-size:19px}}
 .plot .grid{stroke:var(--step-2);stroke-width:2}
 .plot .c1{stroke:var(--curve);stroke-width:3;fill:none}
 .plot .c2{stroke:var(--curve-2);stroke-width:3;fill:none}
@@ -171,7 +172,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0;cursor
 .guess span{color:var(--ink-2)}
 .picker{margin-top:clamp(56px,7vw,104px)}
 .picker div{overflow-x:auto;background:#0b0b0b}
-.picker img{min-width:820px;width:100%}
+.picker img{min-width:820px;width:100%}@media (min-width:900px){.swipe{display:none}}
 @media (min-width:1000px){.teach{grid-template-columns:4fr 7fr}}
 
 /* craft: the takeover across, then two clips stacked beside the phone */
@@ -213,7 +214,7 @@ footer p{margin:6px 0 0;color:var(--field-2);font-size:var(--t-s)}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="route"><div class="wrap">
-  <div class="home"><img src="media/takeover-chip.webp" width="40" height="40" alt=""><span><b>Takeover Casino</b><a href="../">TC6IDM</a></span></div>
+  <a class="home" href="../"><img src="media/takeover-chip.webp" width="40" height="40" alt=""><span><b>Takeover Casino</b><span class="by">TC6IDM</span></span></a>
   <nav class="line" aria-label="Stops on this page">
     <ol>
       <li><a href="#top"><span class="full">Ride The Bus</span><span class="short">Start</span></a></li>
@@ -232,10 +233,10 @@ footer p{margin:6px 0 0;color:var(--field-2);font-size:var(--t-s)}
     <h1><span>Ride</span> <span>The</span> <span>Bus</span></h1>
     <p class="what">A four-guess card game for the Stake Engine platform. Maths and client, built by one person.</p>
     <p class="state">In development, not yet released. All footage is captured from the running game.</p>
-    <p class="try"><a href="demo/">Try the demo</a> <span>Play coins, dealt in your browser.</span></p>
+    <p class="try"><a href="demo/">Try the demo</a> <span>An earlier build. Play coins, dealt in your browser.</span></p>
   </div>
   <figure>
-    <video data-auto muted playsinline loop preload="metadata" width="1280" height="720" poster="media/round-classic-hero-poster.webp" aria-describedby="cap-hero">
+    <video data-auto muted playsinline loop preload="metadata" width="1280" height="720" poster="media/round-classic-hero-poster.webp" aria-label="A Classic round" aria-describedby="cap-hero">
       <source src="media/round-classic.webm" type="video/webm"><source src="media/round-classic.mp4" type="video/mp4">
     </video>
     <figcaption id="cap-hero">A whole Classic round on a play balance of demo money: four cards turn, the takeover counts to $17.20, the hand flies back to the board.</figcaption>
@@ -273,15 +274,15 @@ footer p{margin:6px 0 0;color:var(--field-2);font-size:var(--t-s)}
         </div>
       </div>
       <div class="plot">
-        <svg id="plot" viewBox="0 0 520 380" role="img" aria-labelledby="plot-t"><title id="plot-t">The solved multiplier against the chance of the guess, for a miss that keeps nothing and one that keeps 30%. The rarer the guess, the higher the multiplier.</title></svg>
-        <p>Dark line: the case selected. Pale line: the other. Multiplier on a log scale.</p>
+        <svg id="plot" viewBox="0 0 520 386" role="img" aria-labelledby="plot-t"><title id="plot-t">The solved multiplier against the chance of the guess, for a miss that keeps nothing and one that keeps 30%. The rarer the guess, the higher the multiplier.</title></svg>
+        <p>The line with the dot: the case selected. The other line: the other case. Multiplier on a log scale.</p>
       </div>
     </div>
   </div>
   <noscript><p>With script off: a coin flip on card one is solved to 1.99×; a suit on a later card to 3.09×; an Equal at 3 in 51 to 12.16×.</p></noscript>
 
   <div class="after">
-    <div><b>0.99</b><p>Four cards at <i>d</i> each make 0.99 before the books are built.</p></div>
+    <div><b>0.99</b><p>Four cards at <i>d</i> each make 0.99, before a mode's table of outcomes, its book, is built.</p></div>
     <div><b>96%</b><p>Each of the 257 published modes is then reweighted so its recorded return is 96%.</p></div>
     <div><b>0.1×</b><p>A payout floors to the step below. Rounding a fair 1.96× up to 2.0× would erase the margin.</p></div>
   </div>
@@ -294,11 +295,11 @@ footer p{margin:6px 0 0;color:var(--field-2);font-size:var(--t-s)}
       <li style="--c:#ffc93c;--w:.295"><span class="nm">Classic<small>The base rules</small></span><span class="bar"><i style="--d:80ms"></i><span>1,354.2×</span></span></li>
       <li style="--c:#ff9240;--w:.939;--lab:#0d241a"><span class="nm">Last Stop<small>A right suit draws a 2× to 10× ticket</small></span><span class="bar"><i style="--d:160ms"></i><span>4,301.9×</span></span></li>
       <li style="--c:#ff5c5c;--w:.488"><span class="nm">High Stakes<small>A miss keeps 15%</small></span><span class="bar"><i style="--d:240ms"></i><span>2,237.3×</span></span></li>
-      <li style="--c:#b27cc8;--w:1;--lab:#0d241a"><span class="nm">Three of a Kind<small>Three cards, one rank; costs 250×</small></span><span class="bar"><i style="--d:320ms"></i><span>4,583.3×</span></span></li>
+      <li style="--c:#b27cc8;--w:1;--lab:#0d241a"><span class="nm">Three of a Kind<small>Three cards, one rank; a round costs 250× the bet, the others 1×</small></span><span class="bar"><i style="--d:320ms"></i><span>4,583.3×</span></span></li>
     </ol>
   </div>
   <figure class="ls">
-    <video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="media/last-stop-ticket-poster.webp" aria-describedby="cap-ls">
+    <video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="media/last-stop-ticket-poster.webp" aria-label="A Last Stop ticket" aria-describedby="cap-ls">
       <source src="media/last-stop-ticket.webm" type="video/webm"><source src="media/last-stop-ticket.mp4" type="video/mp4">
     </video>
     <figcaption id="cap-ls">Last Stop, on a play balance of demo money: the right suit draws a 10× ticket, laid over the fanned hand.</figcaption>
@@ -317,13 +318,13 @@ footer p{margin:6px 0 0;color:var(--field-2);font-size:var(--t-s)}
       <li><b>Suit</b><span>One of four.</span></li>
     </ol>
     <figure>
-      <video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="media/practice-round-poster.webp" aria-describedby="cap-practice">
+      <video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="media/practice-round-poster.webp" aria-label="The practice round" aria-describedby="cap-practice">
         <source src="media/practice-round.webm" type="video/webm"><source src="media/practice-round.mp4" type="video/mp4">
       </video>
       <figcaption id="cap-practice">The practice round. The Floorman, the man on the left, explains one round a guess at a time. Nothing is bet, and the player's own picks are waiting when it ends.</figcaption>
     </figure>
   </div>
-  <figure class="picker"><div tabindex="0" role="region" aria-label="The mode picker, scrolls sideways on a small screen"><img src="media/mode-picker-crop.webp" width="1230" height="496" loading="lazy" alt="The mode picker: Second Chance, Classic, Last Stop, High Stakes and Three of a Kind side by side, each with its rule, its ceiling and a seven-bolt volatility meter."></div><figcaption>The mode picker: five families on one volatility ruler, all with the same 96% return.</figcaption></figure>
+  <figure class="picker"><div tabindex="0" role="region" aria-label="The mode picker, scrolls sideways on a small screen"><img src="media/mode-picker-crop.webp" width="1230" height="496" loading="lazy" alt="The mode picker: Second Chance, Classic, Last Stop, High Stakes and Three of a Kind side by side, each with its rule, its ceiling and a seven-bolt volatility meter."></div><figcaption>The mode picker: five families on one volatility ruler, all with the same 96% return.<span class="swipe"> Swipe to see all five.</span></figcaption></figure>
 </div></section>
 
 <section id="craft" aria-labelledby="h-craft"><div class="wrap">
@@ -331,29 +332,29 @@ footer p{margin:6px 0 0;color:var(--field-2);font-size:var(--t-s)}
   <p class="stand">What the client does with a book.</p>
   <p class="lede">A large result opens the takeover: a departures board whose title rolls like a destination blind through Big, Huge, Mega, Epic and Max, with a bus on the route below.</p>
   <figure class="wide">
-    <video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="media/takeover-max-poster.webp" aria-describedby="cap-max">
+    <video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="media/takeover-max-poster.webp" aria-label="The takeover, Big to Max" aria-describedby="cap-max">
         <source src="media/takeover-max.webm" type="video/webm"><source src="media/takeover-max.mp4" type="video/mp4">
       </video>
     <figcaption id="cap-max">The whole ladder on a Classic ride, Big to Max, counting to $1,354.20 on a play balance of demo money.</figcaption>
   </figure>
   <div class="bench">
     <figure>
-      <video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="media/hold-peel-poster.webp" aria-describedby="cap-peel">
+      <video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="media/hold-peel-poster.webp" aria-label="A held card" aria-describedby="cap-peel">
         <source src="media/hold-peel.webm" type="video/webm"><source src="media/hold-peel.mp4" type="video/mp4">
       </video>
       <h3>The held card</h3><p id="cap-peel">When enough is riding on it, the last card is held and peeled from the corner. What decides that is the round so far, never the card.</p>
     </figure>
     <figure class="phone">
-      <video data-auto muted playsinline loop preload="none" width="390" height="844" poster="media/phone-round-poster.webp" aria-describedby="cap-phone">
+      <video data-auto muted playsinline loop preload="none" width="390" height="844" poster="media/phone-round-poster.webp" aria-label="A round on a phone" aria-describedby="cap-phone">
         <source src="media/phone-round.webm" type="video/webm"><source src="media/phone-round.mp4" type="video/mp4">
       </video>
       <h3>The phone</h3><p id="cap-phone">A layout of its own, down to a screen 320 pixels wide.</p>
     </figure>
     <figure>
-      <video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="media/room-lights-poster.webp" aria-describedby="cap-room">
+      <video data-auto muted playsinline loop preload="none" width="1280" height="720" poster="media/room-lights-poster.webp" aria-label="The back room" aria-describedby="cap-room">
         <source src="media/room-lights.webm" type="video/webm"><source src="media/room-lights.mp4" type="video/mp4">
       </video>
-      <h3>The back room</h3><p id="cap-room">The lights come up on the Floorman and the Boss. Most results leave them unmoved. The highest one always moves them both.</p>
+      <h3>The back room</h3><p id="cap-room">The lights come up on the Floorman and the Boss.</p>
     </figure>
   </div>
   <div class="all">
@@ -391,10 +392,14 @@ document.documentElement.classList.add('js');
 
   /* videos: muted loops that play only in view; paused with controls under reduced motion */
   var vids=[].slice.call(document.querySelectorAll('video[data-auto]'));
-  function mode(){vids.forEach(function(v){if(rm.matches){v.controls=true;v.pause();}else v.controls=false;});}
+  /* one switch for every clip, under each of them */
+  var want=true,shown=new Set(),pz=vids.map(function(v){var b=document.createElement('button');b.type='button';b.className='pz';v.after(b);
+    b.addEventListener('click',function(){want=!want;sync();});return b;});
+  function sync(){vids.forEach(function(v){if(rm.matches)return;if(want&&shown.has(v)){if(v.preload==='none')v.preload='auto';var p=v.play();if(p)p.catch(function(){});}else v.pause();});
+    pz.forEach(function(b){b.hidden=rm.matches;b.textContent=want?'Pause the clips':'Play the clips';});}
+  function mode(){vids.forEach(function(v){v.controls=rm.matches;if(rm.matches)v.pause();});sync();}
   mode(); rm.addEventListener('change',mode);
-  var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(rm.matches)return;
-    if(e.isIntersecting){if(v.preload==='none')v.preload='auto';var p=v.play();if(p)p.catch(function(){});}else v.pause();});},{threshold:.35});
+  var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)shown.add(e.target);else shown.delete(e.target);});sync();},{threshold:.35});
   vids.forEach(function(v){vio.observe(v);});
 
   /* entrances */
@@ -425,7 +430,7 @@ document.documentElement.classList.add('js');
   var D=Math.pow(0.99,0.25), r=0, p=0.5;
   var $=function(id){return document.getElementById(id);};
   var slider=$('p'), svg=$('plot'), NS='http://www.w3.org/2000/svg';
-  var W=520,H=380,L=48,R=12,T=14,B=44, PMIN=.01,PMAX=.99, YMIN=1, YMAX=100;
+  var W=520,H=380,L=innerWidth<=640?62:48,R=12,T=14,B=44, PMIN=.01,PMAX=.99, YMIN=1, YMAX=100;
   function solve(pp,rr){return (D-(1-pp)*rr)/pp;}
   function X(pp){return L+(pp-PMIN)/(PMAX-PMIN)*(W-L-R);}
   function Y(m){return T+(1-Math.log(m/YMIN)/Math.log(YMAX/YMIN))*(H-T-B);}
@@ -433,7 +438,7 @@ document.documentElement.classList.add('js');
   function path(rr){var d='';for(var i=0;i<=160;i++){var pp=PMIN+(PMAX-PMIN)*i/160,m=Math.min(YMAX,solve(pp,rr));d+=(i?'L':'M')+X(pp).toFixed(1)+' '+Y(m).toFixed(1);}return d;}
   [1,2,5,10,20,50,100].forEach(function(m){svg.appendChild(el('line',{x1:L,x2:W-R,y1:Y(m),y2:Y(m),class:'grid'}));var t=el('text',{x:L-8,y:Y(m)+4,'text-anchor':'end',class:'ax'});t.textContent=m+'×';svg.appendChild(t);});
   [.1,.25,.5,.75,.95].forEach(function(pp){var t=el('text',{x:X(pp),y:H-18,'text-anchor':'middle',class:'ax'});t.textContent=Math.round(pp*100)+'%';svg.appendChild(t);});
-  var tl=el('text',{x:(L+W-R)/2,y:H-2,'text-anchor':'middle',class:'ax'});tl.textContent='chance the guess is right';svg.appendChild(tl);
+  var tl=el('text',{x:(L+W-R)/2,y:H+1,'text-anchor':'middle',class:'ax'});tl.textContent='chance the guess is right';svg.appendChild(tl);
   var other=el('path',{class:'c2'}),cur=el('path',{class:'c1'}),dot=el('circle',{r:8,class:'dot'});
   svg.appendChild(other);svg.appendChild(cur);svg.appendChild(dot);
   function draw(){

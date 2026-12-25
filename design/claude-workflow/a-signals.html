@@ -80,6 +80,7 @@ section{padding-top:var(--gap)}
 .chart i.sel{background:var(--ink);transform:scale(1.12)}
 .chart time{margin-top:8px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .chart .wait .stack{background:var(--red);border-radius:999px;width:14px;margin:0 auto;align-self:stretch}
+.hint{margin-top:16px}
 .read{display:grid;gap:4px 28px;grid-template-columns:auto 1fr;align-items:baseline;margin-top:24px;background:var(--field);padding:20px 24px;border-radius:14px;min-height:112px}
 .read b{font-size:clamp(28px,2.6vw,42px);line-height:1;font-variant-numeric:tabular-nums;font-stretch:112%}
 .read p{font-weight:600;line-height:1.35}
@@ -91,7 +92,7 @@ section{padding-top:var(--gap)}
   .chart .stack{flex-wrap:nowrap;justify-content:flex-start;gap:2px;min-height:15px}
   .chart i{width:15px;flex:0 1 15px}
   .chart .wait .stack{width:100%;height:9px;min-height:9px;margin:0;align-self:center}
-  .read{grid-template-columns:1fr;min-height:168px}.read .small{grid-column:1}
+  .read{grid-template-columns:1fr;min-height:168px;position:sticky;bottom:10px}.read .small{grid-column:1}
 }
 /* the guard */
 .guard{margin-top:var(--gap);padding:clamp(64px,9vw,136px) 0;background:var(--head);color:#e9eff2;--focus:#ffc21a}
@@ -106,11 +107,11 @@ section{padding-top:var(--gap)}
 .picks button:hover{background:#31424f}.picks button[aria-pressed=true]{background:#e9eff2;color:#0d1720}
 fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px}
 fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer}
-fieldset input{width:22px;height:22px;accent-color:#22c06c;margin:0}
+fieldset input{width:24px;height:24px;accent-color:#22c06c;margin:0}
 .answer{display:grid;grid-template-columns:clamp(64px,7vw,104px) 1fr;gap:22px;align-items:center;min-height:176px}
 .answer .lamp{background:#25323d}
 .answer b{display:block;font-size:clamp(30px,3.2vw,50px);line-height:1.02;font-weight:800;font-stretch:112%;letter-spacing:-.025em}
-.answer p{margin-top:8px;color:#c4d0d8;font-size:16px;line-height:1.45}
+.answer p{margin-top:8px;color:#c4d0d8;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.answer #gr{color:#e9eff2;font-size:19px;font-weight:600}.answer{align-items:start!important}
 /* nobody answered */
 .quiet{display:grid;gap:32px 72px}
 @media (min-width:980px){.quiet{grid-template-columns:5fr 7fr;align-items:center}}
@@ -163,7 +164,7 @@ footer nav a{font-weight:650;padding:10px 0}
       <label><span>Five-hour window used: <output id="so">42</output>%</span><input id="s" type="range" min="0" max="100" value="42"></label>
       <label><span>Week used: <output id="wo">17</output>%</span><input id="w" type="range" min="0" max="100" value="17"></label>
     </div>
-    <p class="small">Move them. These are the lines a sprint checks before every issue.</p>
+    <p class="small">Move them. A sprint is one unattended run. Claude's usage limit refills every five hours and every week, and a sprint reads both before each issue.</p>
   </div>
   <div class="post" id="post" aria-hidden="true"><span class="lamp y"></span><span class="lamp g"></span><span class="lamp y"></span><span class="lamp r"></span></div>
 </div>
@@ -171,9 +172,10 @@ footer nav a{font-weight:650;padding:10px 0}
 <section id="day" class="wrap">
   <div class="day-head">
     <h2>193 issues in 27 hours.</h2>
-    <p class="lead">Each lamp is a commit on Multi-MP3, a public project of mine, at the hour it landed, from 01:27 on 24 December 2026. At 14:29 the week's limit was 97% used, so the sprint saved its work and stopped. The limit reset at 17:00. The next commit came at 17:05.</p>
+    <p class="lead">Each lamp is a commit on Multi-MP3, a public project of mine, at the hour it landed, from 01:27 on 24 December 2026. At 14:29 the week was 97% used, one point short of the line, and the sprint saved its work and waited. The limit reset at 17:00. The next commit came at 17:05.</p>
   </div>
   <ul class="chart" id="chart" tabindex="0" role="group" aria-label="Commits by the hour. Use the left and right arrow keys to read them one by one."></ul>
+  <p class="small hint">A bigger lamp used more of the limit. Point at one, tap it, or use the arrow keys.</p>
   <div class="read" aria-live="polite"><b id="rt"></b><p id="rs"></p><p class="small" id="rc"></p></div>
 </section>
 
@@ -189,7 +191,7 @@ footer nav a{font-weight:650;padding:10px 0}
       <label><input type="radio" name="where" value="sprint" checked>During a sprint, on its branch</label>
       <label><input type="radio" name="where" value="main">On main, no sprint</label>
     </fieldset>
-    <div class="answer" role="status"><span class="lamp" id="gl" aria-hidden="true"></span><div><b id="gd"></b><p id="gr"></p></div></div>
+    <div class="answer" role="status"><span class="lamp" id="gl" aria-hidden="true"></span><div><b id="gd"></b><p id="gr"></p><p id="gq"></p></div></div>
   </div>
 </div></div>
 
@@ -209,7 +211,7 @@ footer nav a{font-weight:650;padding:10px 0}
   <h2>What a sprint never does.</h2>
   <ul>
     <li>Merge its own work</li>
-    <li>Push to main, or force a push</li>
+    <li>Push to main without a yes</li>
     <li>Close an issue</li>
     <li>Start on a stranger's issue without a yes</li>
     <li>Send a message to a person</li>
@@ -239,7 +241,7 @@ footer nav a{font-weight:650;padding:10px 0}
 
 <script type="module">
 import { judge } from './kit/verdict.js';
-import { decide } from './kit/guard-rules.js';
+import { decide, isMerge, isForcePush } from './kit/guard-rules.js';
 import { NIGHT } from './kit/night.js';
 const $=id=>document.getElementById(id), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -262,18 +264,21 @@ let cur=-1;
 function read(i){if(i===cur||!NIGHT[i])return;dots[cur]?.classList.remove('sel');cur=i;dots[i].classList.add('sel');const [t,n,s,c]=NIGHT[i];
   $('rt').textContent=t.slice(11);$('rs').textContent=s;$('rc').innerHTML='<a href="https://github.com/TC6IDM/Multi-MP3/issues/'+n+'">Issue '+n+'</a>'+(c==null?'':c===0?', under 1% of a five-hour window':', '+c+'% of a five-hour window');}
 read(NIGHT.findIndex(n=>n[0]==='2026-12-24T17:05'));
-chart.addEventListener('pointermove',e=>{if(e.target.dataset.i)read(+e.target.dataset.i);});
-chart.addEventListener('click',e=>{if(e.target.dataset.i)read(+e.target.dataset.i);});
+/* the nearest lamp in the hour pointed at, so a finger need not hit it exactly */
+function near(e){const li=e.target.closest('li');if(!li)return;let best=-1,d=1e9;li.querySelectorAll('i').forEach(x=>{const r=x.getBoundingClientRect(),q=Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2);if(q<d){d=q;best=+x.dataset.i;}});if(d<(e.type==='click'?400:24))read(best);}
+chart.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')near(e);});chart.addEventListener('click',near);
 chart.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();read(Math.min(NIGHT.length-1,Math.max(0,cur+d)));}});
 
 /* the guard: guard-rules.js is the hook's file, unchanged */
 const TRY=['git commit -m "Fix the queue (#12)"','git push -u origin sprint/tonight','git push origin main','git push --force','gh pr merge 270','npm test'];
 const OUT={allow:['g','Allowed'],ask:['y','Asks the owner first'],deny:['r','Refused']};
 $('picks').append(...TRY.map(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{$('cmd').value=c;guard();};return b;}));
+/* one plain sentence for each decision; the hook's own words go under it */
+const plain=(r,cmd)=>r.decision==='allow'?'A sprint may commit and push on its own branch.':r.decision==='ask'?'This reaches main, or is outside a sprint, so it needs a yes each time.':isForcePush(cmd)?'It would rewrite work that is already on GitHub.':isMerge(cmd)?'A sprint never merges. The owner does.':'The branch has to be named.';
 function guard(){const cmd=$('cmd').value,main=document.querySelector('[name=where]:checked').value==='main',now=Date.now(),branch=main?'main':'sprint/tonight';
   const state=main?null:{branch,startedAt:new Date(now).toISOString(),readings:[{at:new Date(now).toISOString()}],pr:270};
-  const r=decide(cmd,{branch,state,now,name:'this project',prefix:'the'}),o=r?OUT[r.decision]:['','Not the guard\'s business'];
-  $('gl').className='lamp on '+o[0];$('gd').textContent=o[1];$('gr').textContent=r?r.reason:cmd.trim()?'Nothing here commits, pushes or merges, so Claude Code\'s normal permissions apply.':'Type a command.';
+  const r=decide(cmd,{branch,state,now,name:'this project',prefix:'site'}),o=r?OUT[r.decision]:['','Not the guard\'s business'];
+  $('gl').className='lamp on '+o[0];$('gd').textContent=o[1];$('gr').textContent=r?plain(r,cmd):cmd.trim()?'The guard has no rule for this here, so Claude Code\'s normal permissions apply.':'Type a command.';$('gq').textContent=r?'The hook says: "'+r.reason+'"':'';
   [...$('picks').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===cmd));}
 $('cmd').addEventListener('input',guard);document.querySelectorAll('[name=where]').forEach(r=>r.addEventListener('change',guard));guard();
 </script>
