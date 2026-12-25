@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-MP3: playlists kept as songs, all at one volume</title><meta name="description" content="Multi-MP3 keeps playlists from Spotify, Apple Music, YouTube and SoundCloud as tagged songs on your own computer, all at one volume. Open source."><meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23006d8f'/%3E%3Cpath d='M6 13v6M11 9v14M16 6v20M21 10v12M26 13v6' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-display:swap;src:url("../assets/fonts/bricolage.woff2") format('woff2')}
+:root{--bg:#f6f5f2;--ink:#171614;--soft:#e7e4dc;--teal:#006d8f;--m:clamp(16px,4vw,64px);--b:clamp(17px,.5vw + 14px,21px);--l:clamp(24px,2.2vw,36px);--xl:clamp(40px,6.4vw,104px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12110f;--ink:#f3f0e8;--soft:#262420;--teal:#6fdcec}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--b)/1.5 'Bricolage Grotesque',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure,ul,ol{margin:0;padding:0}ul,ol{list-style:none}img,video{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:9}
+h1,h2{font-weight:800;font-size:var(--xl);line-height:.92;letter-spacing:-.045em;text-wrap:balance}
+.clip{position:relative}.clip .d{display:none}@media (prefers-color-scheme:dark){.clip .l{display:none}.clip .d{display:block}}
+.clip button:focus-visible{outline-color:var(--ink);box-shadow:0 0 0 3px var(--bg)}.clip button{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:650;cursor:pointer}
+
+.top{display:flex;align-items:center;gap:12px 28px;padding:18px var(--m);flex-wrap:wrap}
+.top b{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-.02em}.top b svg{color:var(--teal)}
+.top a{padding:10px 0}.top a:first-of-type{margin-left:auto}
+/* the desk: twelve songs, each block one 1.5 dB step */
+.hero{padding:clamp(12px,1.6vw,28px) var(--m) 0}
+.hero h1{font-size:clamp(46px,min(8vw,13svh),150px);max-width:11em}
+.hero p{max-width:46em;margin-top:clamp(14px,1.4vw,22px)}
+.desk{margin-top:clamp(12px,1.4vw,24px);position:relative}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(3px,.5vw,8px);padding:0 var(--m);height:clamp(200px,32svh,480px);align-items:end}
+.bars button{position:relative;height:100%;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column-reverse;gap:clamp(2px,.3vw,4px)}
+.bars i{flex:0 0 calc((100% - 17*clamp(2px,.3vw,4px))/18);background:var(--c);border-radius:3px;opacity:0;transform:scaleX(.3);transition:opacity .12s linear,transform .16s ease-out}
+.bars i.on{opacity:1;transform:none}
+.bars button[aria-pressed=true] i.on{background:var(--ink)}
+.bars button.now i.on{background:var(--ink)}
+.line{position:absolute;left:0;right:0;border-top:3px solid var(--ink);pointer-events:none;transition:bottom .16s ease-out}
+.line span{position:absolute;right:var(--m);bottom:6px;font-weight:700;background:var(--bg);padding:0 8px}
+.ctl{display:grid;gap:18px clamp(24px,4vw,64px);padding:24px var(--m) clamp(28px,4vw,56px);background:var(--ink);color:var(--bg);align-items:center}
+.ctl .go{display:flex;gap:10px;flex-wrap:wrap}
+.ctl button{min-height:52px;padding:0 22px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+.ctl button:focus-visible{outline-color:var(--bg)}
+.ctl button:hover{background:#ffcc5c;color:#171614}
+.ctl label{display:block;font-weight:650}.ctl input{width:100%;height:44px;accent-color:#ffcc5c;margin:0}.ctl input:focus-visible{outline-color:var(--bg)}@media (prefers-color-scheme:dark){.ctl input{accent-color:#006d8f}}
+@media (min-width:900px){.said{min-height:1.6em!important;margin-bottom:0!important}}.ctl output,.said{font-weight:650}
+.said{min-height:3em;max-width:46em;padding:0 var(--m);margin:0 0 10px;display:flex;align-items:end}
+@media (min-width:900px){.ctl{grid-template-columns:auto minmax(200px,560px)}}
+@media (max-width:699px){.bars{grid-template-columns:repeat(8,1fr)}.bars button:nth-child(n+9){display:none}}
+/* sections */
+.how{display:grid;gap:clamp(24px,4vw,72px);padding:clamp(72px,10vw,168px) var(--m);align-items:end}
+.how p+p{margin-top:1em}.how p{max-width:36em}
+@media (min-width:900px){.how{grid-template-columns:7fr 5fr}}
+.pace{background:#0f4c5c;color:#f7ecca;padding:clamp(64px,9vw,144px) 0 0}
+.pace .in{padding:0 var(--m);display:grid;gap:24px clamp(24px,5vw,80px)}
+.pace .in p{max-width:34em}.pace svg{display:block;width:100%;height:clamp(160px,24vw,340px);margin-top:clamp(28px,4vw,56px)}
+.pace .key{display:flex;gap:8px 28px;flex-wrap:wrap;font-weight:650;padding:14px var(--m) 20px;background:#f7ecca;color:#0f4c5c}
+@media (min-width:900px){.pace .in{grid-template-columns:7fr 5fr;align-items:end}}
+.run{padding:0 var(--m) clamp(72px,10vw,168px);background:linear-gradient(#0f4c5c 0 38%,transparent 38%)}
+.run .clip{max-width:1500px;margin:auto}.run .clip video{border-radius:10px}
+.run p{max-width:44em;margin-top:18px}.run .ph{display:none}
+@media (max-width:699px){.run .clip{display:none}.run .ph{display:block;max-width:320px;border:7px solid var(--ink);border-radius:36px;overflow:hidden}}.right .fig img{width:210%;max-width:none}@media (min-width:900px){.right .fig img{width:175%}}
+.right{display:grid;gap:clamp(28px,5vw,80px);padding:0 var(--m) clamp(72px,10vw,168px);align-items:center}
+.right p{max-width:34em;margin-top:20px}.right .fig{overflow:hidden;border-radius:10px;background:var(--soft)}
+@media (min-width:900px){.right{grid-template-columns:7fr 5fr}.right .fig{margin-left:calc(var(--m)*-1);border-radius:0 10px 10px 0}}
+.shelf{display:grid;grid-template-columns:repeat(9,1fr)}
+@media (max-width:899px){.shelf{grid-template-columns:repeat(3,1fr)}}
+.keep{display:grid;gap:clamp(28px,5vw,80px);padding:clamp(72px,10vw,168px) var(--m);align-items:center}
+.keep p{max-width:32em;margin-top:20px}.keep .ph{max-width:340px;border:7px solid var(--ink);border-radius:36px;overflow:hidden}
+@media (min-width:900px){.keep{grid-template-columns:minmax(0,340px) 1fr}}
+.end{background:#ffcc5c;color:#171614;padding:clamp(64px,9vw,144px) var(--m) 48px}
+.end ul{display:grid;gap:22px clamp(24px,4vw,64px);margin:clamp(28px,4vw,56px) 0}
+.end li b{display:block;font-size:var(--l);line-height:1.1;letter-spacing:-.03em}
+@media (min-width:700px){.end ul{grid-template-columns:repeat(2,1fr)}}@media (min-width:1100px){.end ul{grid-template-columns:repeat(4,1fr)}}
+.end nav{display:flex;gap:8px 32px;flex-wrap:wrap;margin-top:clamp(40px,6vw,96px)}.end nav a{padding:10px 0;font-weight:700}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><b><svg viewBox="0 0 28 24" width="28" height="24" aria-hidden="true"><path d="M2 9v6M7 5v14M12 1v22M17 6v12M22 3v18M27 9v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>multi-mp3</b><a href="../">TC6IDM</a><a href="https://github.com/TC6IDM/Multi-MP3">Source on GitHub</a></header>
+<main id="main">
+<div class="hero"><h1>Every playlist kept. Every song as loud as the next.</h1>
+<p>Multi-MP3 keeps playlists from Spotify, Apple Music, YouTube and SoundCloud as clean, tagged songs in a folder on your own computer, and levels their volume without re-encoding them.</p></div>
+<p class="said" id="said" role="status">Each stack is an invented song, and each block 1.5 dB. Press one for its numbers.</p>
+<div class="desk"><div class="bars" id="bars" role="group" aria-label="Invented songs. Choose one to read its numbers."></div><div class="line" id="line" aria-hidden="true"><span id="tl">-14 LUFS</span></div></div>
+<div class="ctl"><div class="go"><button type="button" id="lev">As downloaded</button><button type="button" id="hear">Hear them</button></div>
+<div><label for="t">Level to <output id="to">-14 LUFS</output></label><input id="t" type="range" min="-18" max="-10" step="1" value="-14"></div></div>
+
+<section class="how"><h2>It edits the volume, frame by frame.</h2><div><p>Each song's loudness is measured the way broadcasters do it. The app then changes the gain written inside every frame of the file. Nothing is decoded and nothing is encoded again, so nothing is lost, and the change is noted in the file so it can be undone exactly.</p><p>A quiet song is only raised as far as its loudest moment allows. A stack that stops short of the line above has reached that point: any more would clip.</p></div></section>
+
+<section class="pace"><div class="in"><h2>It slows down when it is asked to.</h2><p>The four services run at the same time. Apple Music shares YouTube's pace; the others keep their own. Ten clean songs in a row and a service goes one song a minute faster. Told it is going too fast, it halves its pace, waits, and works its way up again. The next run starts just under the pace it learned.</p></div>
+<svg id="pace" viewBox="0 0 1200 300" preserveAspectRatio="none" role="img" aria-label="The pace of one service over 200 songs: it climbs a step at a time, halves twice when limited, and climbs again."></svg>
+<p class="key"><span>One service over 200 songs, drawn by the app's own rule</span><span>Starts at 18 a minute</span><span>Limited at songs 90 and 135</span></p></section>
+<section class="run" aria-label="A run in progress"><div class="clip" data-clip><video class="l" muted loop playsinline preload="none" width="1280" height="800" poster="img/live-light.webp" aria-label="A run in progress: SoundCloud counts down its rate limit while Spotify downloads."><source src="img/live-light.webm" type="video/webm"><source src="img/live-light.mp4" type="video/mp4"></video><video class="d" muted loop playsinline preload="none" width="1280" height="800" poster="img/live-dark.webp" aria-label="A run in progress: SoundCloud counts down its rate limit while Spotify downloads."><source src="img/live-dark.webm" type="video/webm"><source src="img/live-dark.mp4" type="video/mp4"></video><button type="button">Pause</button></div><div class="ph"><picture><source media="(prefers-color-scheme: dark)" srcset="img/phone-live-dark.webp"><img src="img/phone-live-light.webp" width="640" height="1386" loading="lazy" alt="A run in progress on a phone: YouTube, SoundCloud and Spotify, with SoundCloud waiting out its rate limit."></picture></div><p>A run in the app, with demo events and an invented library: SoundCloud is sitting out its limit while Spotify carries on.</p></section>
+
+<section class="right"><div class="fig"><picture><source media="(prefers-color-scheme: dark)" srcset="img/failed-dark.webp"><img src="img/failed-light.webp" width="1640" height="1000" loading="lazy" alt="The list of 21 tracks that could not be downloaded, each with its reason and links to look for it by hand."></picture></div><div><h2>No guesses in your folder.</h2><p>For a song it has to look for, it scores up to ten results on title, length and artist. A remix, a live cut or the same title by somebody else loses points, and below 0.70 it downloads nothing.</p><p>What it could not get is listed with the reason, and links to look for it by hand.</p></div></section>
+
+<div class="shelf" aria-hidden="true"><img src="img/cover-gym-rotation.webp" width="480" height="480" alt="" loading="lazy"><img src="img/cover-late-night-drive.webp" width="480" height="480" alt="" loading="lazy"><img src="img/cover-lo-fi-study-mix.webp" width="480" height="480" alt="" loading="lazy"><img src="img/cover-cafe-electrique.webp" width="480" height="480" alt="" loading="lazy"><img src="img/cover-sunday-morning-coffee.webp" width="480" height="480" alt="" loading="lazy"><img src="img/cover-songs-at-3am.webp" width="480" height="480" alt="" loading="lazy"><img src="img/cover-rainy-window-seat.webp" width="480" height="480" alt="" loading="lazy"><img src="img/cover-bedroom-producers.webp" width="480" height="480" alt="" loading="lazy"><img src="img/cover-live-sessions.webp" width="480" height="480" alt="" loading="lazy"></div>
+<section class="keep"><div class="ph"><picture><source media="(prefers-color-scheme: dark)" srcset="img/phone-playlist-dark.webp"><img src="img/phone-playlist-light.webp" width="640" height="1386" loading="lazy" alt="A playlist on a phone: a cover, Play all and Shuffle, and numbered songs with the player below."></picture></div><div><h2>Run it again and it only fetches what is new.</h2><p>Songs are numbered in playlist order, tagged and given their covers. A song in three playlists is downloaded once. One that leaves a playlist is set aside, not deleted. The whole library plays in the browser, on a phone too.</p></div></section>
+
+<section class="end"><h2>Free, open, and tested.</h2><ul><li><b>1,004 tests</b>For the pacing, the matching, the levelling and the page itself.</li><li><b>Python</b>One web page and one command line over the same engine.</li><li><b>Docker or Windows</b>A container, or an installer with an icon by the clock.</li><li><b>MIT licence</b>It stands on yt-dlp, spotdl and ffmpeg, and says so.</li></ul>
+<p>Built by TC6IDM, alongside Claude Code. The library, songs and covers shown here are invented.</p><nav aria-label="Elsewhere"><a href="https://github.com/TC6IDM/Multi-MP3">Multi-MP3 on GitHub</a><a href="../">Back to the portfolio</a></nav></section>
+</main>
+<script src="kit.js"></script><script>
+(function(){
+  // invented songs: [title, loudness in LUFS, peak in dBFS, cover colour]
+  var S=[['Quiet Window',-20.6,-7.4,'#0f7f97'],['Neon Avenue',-7.9,0,'#d5263c'],['Paper Hearts',-12.2,-0.8,'#e5672a'],['Hollow Tides',-22.4,-3.2,'#3f8f73'],['Electric Highway',-6.8,0,'#f0a92e'],['Velvet Rain',-16.9,-5.1,'#6a4fb3'],['Golden Motel',-9.6,-0.2,'#ff6b8b'],['Glass Echoes',-18.8,-6.6,'#2f63c9'],['Silver Garden',-14.3,-1.6,'#8a8f98'],['Lucky Shadows',-10.7,-0.4,'#b5532a'],['Summer Daydream',-8.6,0,'#19a7a0'],['Midnight Static',-19.4,-2.1,'#a03a7c']];
+  var LOW=-31.5,N=18,rm=matchMedia('(prefers-reduced-motion: reduce)');           // block k tops out at LOW + k steps
+  var bars=document.getElementById('bars'),line=document.getElementById('line'),t=document.getElementById('t'),said=document.getElementById('said'),lev=document.getElementById('lev'),hear=document.getElementById('hear');
+  var on=true,picked=-1,cur=S.map(function(){return 0;}),timer;
+  function num(x){return (x<0?'-':'')+Math.abs(x).toFixed(1);}
+  var B=S.map(function(s,i){var b=document.createElement('button');b.type='button';b.style.setProperty('--c',s[3]);b.setAttribute('aria-pressed','false');b.innerHTML=new Array(N+1).join('<i></i>');b.addEventListener('click',function(){picked=picked===i?-1:i;tell();});bars.appendChild(b);return b;});
+  function plan(i){return MM.planSteps(S[i][1],S[i][2],+t.value);}
+  function paint(){B.forEach(function(b,i){var k=Math.round((+t.value-LOW)/MM.STEP)+Math.round((S[i][1]+cur[i]*MM.STEP-t.value)/MM.STEP);[].forEach.call(b.children,function(e,j){e.className=j<k?'on':'';});b.setAttribute('aria-pressed',i===picked);b.setAttribute('aria-label',S[i][0]+', '+num(S[i][1]+cur[i]*MM.STEP)+' LUFS');});
+    line.style.bottom=(Math.round((+t.value-LOW)/MM.STEP)/N*100)+'%';}
+  function tell(){paint();document.getElementById('to').textContent=t.value+' LUFS';document.getElementById('tl').textContent=t.value+' LUFS';lev.textContent=on?'As downloaded':'Level them';
+    if(picked<0){said.textContent='Each stack is an invented song, and each block 1.5 dB. Press one for its numbers.';return;}
+    var s=S[picked],p=plan(picked),n=Math.abs(p.steps);said.textContent=s[0]+' came in at '+num(s[1])+' LUFS. '+(n?n+(n===1?' step ':' steps ')+(p.steps<0?'down':'up')+', to '+num(s[1]+p.steps*MM.STEP)+'.':'No change.')+(p.limited?' Its loudest moment is at '+num(s[2])+' dBFS, so it goes no higher.':'');}
+  function move(){clearInterval(timer);function step(){var left=false;cur=cur.map(function(c,i){var g=on?plan(i).steps:0;if(c===g)return c;left=true;return c+(g>c?1:-1);});paint();if(!left)clearInterval(timer);return left;}
+    if(rm.matches){while(step());}else timer=setInterval(step,90);tell();}
+  lev.addEventListener('click',function(){on=!on;move();});t.addEventListener('input',move);
+  var ac,playing;hear.addEventListener('click',function(){
+    if(playing){stop();return;}ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    var shown=B.map(function(b,i){return i;}).filter(function(i){return B[i].offsetParent;}),k=0,notes=[0,3,5,7,10,12,10,7,5,3,7,0];hear.textContent='Stop';
+    playing=setInterval(next,360);next();
+    function next(){B.forEach(function(b){b.classList.remove('now');});if(k>=shown.length){stop();return;}var i=shown[k++],o=ac.createOscillator(),g=ac.createGain(),a=.5*Math.pow(10,(S[i][1]+cur[i]*MM.STEP+6)/20),n=ac.currentTime;
+      o.type='triangle';o.frequency.value=220*Math.pow(2,notes[i]/12);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(a,n+.02);g.gain.exponentialRampToValueAtTime(.0008,n+.34);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.36);B[i].classList.add('now');}
+    function stop(){clearInterval(playing);playing=0;hear.textContent='Hear them';B.forEach(function(b){b.classList.remove('now');});}
+    window.mmStop=stop;});
+  on=false;tell();
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();setTimeout(function(){on=true;move();},rm.matches?0:900);}},{threshold:.4}).observe(bars);
+  var r=MM.pace({start:18,min:4,max:40,songs:200,limits:[90,135]}),x=function(i){return i/200*1200;},y=function(v){return 300-v/30*290;},d='M0 300';
+  r.forEach(function(v,i){d+='L'+x(i)+' '+y(v)+(i<200?'L'+x(i+1)+' '+y(v):'');});
+  document.getElementById('pace').innerHTML='<path d="'+d+'L1200 300Z" fill="#f7ecca"/>';
+})();
+</script></body></html>

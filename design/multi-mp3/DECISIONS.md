@@ -20,3 +20,6 @@
 - Blocks are counted from the chosen level, so only a song held back by its loudest moment stops short of the line.
 - The text about a run says what the clip shows, and that Apple Music shares YouTube's pace, as the app does.
 - The pages describe the app as it is in its open pull request (Multi-MP3#270): Apple Music and m4a files. Publish the picked page after that one is merged.
+
+## 2026-12-25, the pick
+- **The owner picked A, level.** It is `/multi-mp3/` now. Its pictures and `kit.js` moved there, and both mock-ups read them from there.
