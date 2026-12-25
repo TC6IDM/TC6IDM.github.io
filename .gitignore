@@ -1,9 +1,11 @@
 # Third-party Claude skills and agents, copied in from Ride-The-Bus-monorepo so a
 # session here has the same design toolkit. They are other people's work under
 # their own licences: this repo is PUBLIC, so they stay local and untracked.
-# Only this repo's own skill (site-design) is committed.
+# Only this repo's own skills (site-*) are committed.
 .claude/skills/*
 !.claude/skills/site-design/
+# ... and the shared workflow's skills (claude-workflow), which are the owner's own.
+!.claude/skills/site-*/
 .claude/agents/impeccable-*.md
 .claude/settings.local.json
 
