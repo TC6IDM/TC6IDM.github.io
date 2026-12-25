@@ -35,3 +35,32 @@ One read-only pass on 2026-12-25 (issue #11) over the home page, `ride-the-bus/`
 
 - The pages load the fonts of the home and Ride The Bus pages from Google. PTrainr serves its own. A page that serves its own fonts makes no request to a third party.
 - The inspector counts a headline that is stacked on purpose as a failure. Read the picture before obeying it.
+
+## What became of the findings (2026-12-25, #22)
+
+Each one was looked at again on the finished pages.
+
+| # | Result |
+|---|---|
+| 1, 2, 3 | Fixed in #17: four doors, the maker's name and trade, and product pictures large enough to read |
+| 4, 5, 7 | Fixed in #12: every still and clip is the current game, the craft grid has no holes, and languages, less motion and reading aloud are shown |
+| 6 | Mostly fixed in #12: 18 sizes are now 10 or 11 at any one width. The rest are the live figures and the chart's own labels; left alone |
+| 8 to 14 | Fixed in #13: six sets with different layouts, one calendar, the coach's side in four pictures, 4 shadows where there were 44, no frosted bar, a clip of sets being ticked off, and copy for programs, supersets, check-ins, warm-ups and the recap |
+| 15 | Fixed on every page: nothing outside a sentence is under 24 px |
+
+## The accessibility, worst-case and phone pass (#22)
+
+Checked on all five pages: axe (WCAG 2.2 AA and best practice) at 375 and 1280 in both schemes; 320 wide; landscape; 200% zoom; text at 200%; wide text spacing; no script; no pictures.
+
+| Page | What broke | Fix |
+|---|---|---|
+| claude-workflow | Lamps ran off the side at 320 wide | The column may shrink |
+| claude-workflow | A list with a role that hid it from screen readers, and lamps read out by nothing | One slider: arrow keys, Home and End, and each commit is read by time, title and issue |
+| claude-workflow, Ride The Bus, PTrainr | Text at 200% ran off a phone's side | Labels and long words wrap |
+| PTrainr | With no pictures, the first set ran off the side and the descriptions were dark on dark | Columns may shrink; light text on the phone frames |
+| PTrainr | The headline sat on a busy part of the wall | A stronger fade under it |
+| PTrainr | In landscape, content could sit under a phone's notch | Side margins respect the notch, on every page |
+| All | With script off, empty charts and buttons that did nothing | Hidden, with the words left in place |
+| All | Tap flash, hover colours that stick after a tap, a wait for a double tap | Removed; a press now answers at once |
+
+Contrast was measured on the pixels where axe could not tell, and passes. Not checked: a real phone, and a real screen reader.

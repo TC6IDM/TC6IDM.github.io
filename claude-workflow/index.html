@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>claude-workflow: how Claude works the night shift</title>
 <meta name="description" content="The rules that let Claude Code work a GitHub board by itself: what it may take, how much it may spend, and what it may never do. Try the real guard and the real budget signal.">
 <meta name="color-scheme" content="light dark">
@@ -16,7 +16,7 @@
   --ground:#e6ecef; --field:#d3dde2; --ink:#0d1720; --ink-2:#3d4c58;
   --head:#0d1720; --off:#25323d; --green:#22c06c; --yellow:#ffc21a; --red:#ea3038;
   --track:#8fa1ad; --focus:#0d1720;
-  --m:clamp(18px,4vw,64px); --gap:clamp(88px,13vw,190px);
+  --m:max(clamp(18px,4vw,64px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)); --gap:clamp(88px,13vw,190px);
 }
 @media (prefers-color-scheme:dark){:root{
   --ground:#0b131b; --field:#15212c; --ink:#e9eff2; --ink-2:#a9b8c2; --head:#04080c; --off:#1d2933; --track:#52626e; --focus:#ffc21a;
@@ -29,7 +29,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:4px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:var(--m);top:12px;background:var(--ink);color:var(--ground);padding:10px 16px;z-index:9}
 .wrap{max-width:1480px;margin-inline:auto;padding-inline:var(--m)}
-h1,h2{margin:0;font-weight:800;font-stretch:112%;letter-spacing:-.035em;text-wrap:balance}
+h1,h2{margin:0;font-weight:800;font-stretch:112%;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:break-word}
 h1{font-size:clamp(46px,8.1vw,136px);line-height:.92}
 h2{font-size:clamp(38px,5.6vw,92px);line-height:.96}
 p{margin:0}
@@ -42,10 +42,10 @@ p{margin:0}
 .id svg{flex:none}
 .id b{display:block;font-weight:750;line-height:1.1}
 .id a{display:inline-block;padding:3px 0;font-size:14px;line-height:1.3;color:var(--ink-2);text-decoration:none}
-.id a:hover{text-decoration:underline}
+@media (hover:hover) and (pointer:fine){.id a:hover{text-decoration:underline}}
 .bar nav{display:flex;gap:4px}
 .bar nav a{padding:12px;text-decoration:none;font-weight:600;font-size:16px}
-.bar nav a:hover{text-decoration:underline}
+@media (hover:hover) and (pointer:fine){.bar nav a:hover{text-decoration:underline}}
 @media (max-width:820px){.bar nav{display:none}}
 /* hero */
 .hero{display:grid;gap:clamp(28px,4vw,72px);padding-top:clamp(20px,3vw,48px);align-items:center}
@@ -75,8 +75,8 @@ section{padding-top:var(--gap)}
 /* the day */
 .day-head{display:grid;gap:22px 64px}
 @media (min-width:980px){.day-head{grid-template-columns:7fr 5fr;align-items:end}}
-.chart{margin:clamp(28px,4vw,56px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:0 4px;touch-action:pan-y;cursor:crosshair}
-.chart li{display:grid;grid-template-rows:1fr auto;min-height:clamp(230px,24vw,360px)}
+.chart{margin:clamp(28px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:0 4px;touch-action:pan-y;cursor:crosshair}
+.chart .hr{display:grid;grid-template-rows:1fr auto;min-height:clamp(230px,24vw,360px)}
 .chart .stack{display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:3px;justify-content:center}
 .chart i{width:calc(50% - 2px);aspect-ratio:1;border-radius:50%;background:var(--green);transform:scale(var(--s));transition:background-color .12s linear}
 .chart i.sel{background:var(--ink);transform:scale(1.12)}
@@ -89,12 +89,12 @@ section{padding-top:var(--gap)}
 .read .small{grid-column:2;font-weight:430}
 @media (max-width:760px){
   .chart{grid-template-columns:1fr;gap:5px}
-  .chart li{min-height:0;grid-template-columns:30px 1fr;grid-template-rows:auto;align-items:center}
+  .chart .hr{min-height:0;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto;align-items:center}
   .chart time{order:-1;margin:0;text-align:left}
   .chart .stack{flex-wrap:nowrap;justify-content:flex-start;gap:2px;min-height:15px}
   .chart i{width:15px;flex:0 1 15px}
   .chart .wait .stack{width:100%;height:9px;min-height:9px;margin:0;align-self:center}
-  .read{grid-template-columns:1fr;min-height:168px;position:sticky;bottom:10px}.read .small{grid-column:1}
+  .read{grid-template-columns:1fr;min-height:168px;position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.read .small{grid-column:1}
 }
 /* the guard */
 .guard{margin-top:var(--gap);padding:clamp(64px,9vw,136px) 0;background:var(--head);color:#e9eff2;--focus:#ffc21a}
@@ -106,7 +106,7 @@ section{padding-top:var(--gap)}
 .try input[type=text]{width:100%;margin-top:8px;height:60px;border:0;border-radius:12px;padding:0 18px;background:#e9eff2;color:#0d1720;font:500 18px/1 ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace}
 .picks{display:flex;flex-wrap:wrap;gap:8px}
 .picks button{min-height:44px;border:0;border-radius:999px;padding:8px 16px;background:#22303c;color:#e9eff2;font:500 16px/1.2 ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace;cursor:pointer}
-.picks button:hover{background:#31424f}.picks button[aria-pressed=true]{background:#e9eff2;color:#0d1720}
+@media (hover:hover) and (pointer:fine){.picks button:hover{background:#31424f}}.picks button[aria-pressed=true]{background:#e9eff2;color:#0d1720}
 fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px}
 fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer}
 fieldset input{width:24px;height:24px;accent-color:#22c06c;margin:0}
@@ -115,7 +115,7 @@ fieldset input{width:24px;height:24px;accent-color:#22c06c;margin:0}
 .answer b{display:block;font-size:clamp(30px,3.2vw,50px);line-height:1.02;font-weight:800;font-stretch:112%;letter-spacing:-.025em}
 .answer p{margin-top:8px;color:#c4d0d8;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.answer #gr{color:#e9eff2;font-size:19px;font-weight:600}.answer{align-items:start!important}
 /* nobody answered */
-.quiet{display:grid;gap:32px 72px}
+.quiet{display:grid;gap:32px 72px}.quiet>*,.slip p{min-width:0}
 @media (min-width:980px){.quiet{grid-template-columns:5fr 7fr;align-items:center}}
 .slips{display:grid;gap:14px}
 .slip{background:var(--field);border-radius:14px;padding:20px 24px;display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:baseline}
@@ -129,22 +129,24 @@ fieldset input{width:24px;height:24px;accent-color:#22c06c;margin:0}
 .lib .cols{display:grid;gap:22px 64px}
 @media (min-width:980px){.lib .cols{grid-template-columns:7fr 5fr;align-items:end}}
 .lines{margin-top:clamp(28px,4vw,60px);display:grid;gap:10px;list-style:none;padding:0}
-.lines li{display:grid;grid-template-columns:clamp(20px,11vw,170px) auto 1fr;align-items:center;gap:0}
-.lines li::before{content:"";height:10px;background:var(--ink);border-radius:5px 0 0 5px}
+.lines li{display:flex;flex-wrap:wrap;align-items:center}
+.lines li::before{content:"";flex:none;width:clamp(20px,11vw,170px);height:10px;background:var(--ink);border-radius:5px 0 0 5px}
 .lines li>span,.lines li>a{background:var(--ink);color:var(--ground);border-radius:999px;padding:10px 24px;font-weight:700;font-size:clamp(20px,2.2vw,34px);letter-spacing:-.02em;text-decoration:none;line-height:1.2}
-.lines li>a:hover{background:var(--green);color:#0d1720}
-.lines li small{padding-left:18px;font-size:16px;line-height:1.35;color:var(--ink-2)}
+@media (hover:hover) and (pointer:fine){.lines li>a:hover{background:var(--green);color:#0d1720}}
+.lines li small{flex:1 1 7em;padding-left:18px;font-size:16px;line-height:1.35;color:var(--ink-2)}
 .small a{display:inline-block;padding:4px 0}
 .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(36px,4vw,56px)}
 .btn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--ground);font-weight:700;text-decoration:none}
 .btn.two{background:var(--field);color:var(--ink)}
-.btn:hover{background:var(--green);color:#0d1720}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--green);color:#0d1720}}
 .btn:active{transform:scale(.98)}
 footer{margin-top:var(--gap);background:var(--field);padding:44px 0 56px}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:12px}
 footer nav a{font-weight:650;padding:10px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+/* a phone in the hand: no tap flash, no wait for a double tap, an answer to the press */
+html{-webkit-tap-highlight-color:transparent}a,button,label{touch-action:manipulation}button{-webkit-user-select:none;user-select:none}a:active,button:active{opacity:.7}
+</style><noscript><style>.post,.verdict,.sliders,.hero .small,.chart,.hint,.read,.try{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -176,9 +178,9 @@ footer nav a{font-weight:650;padding:10px 0}
     <h2>193 issues in 27 hours.</h2>
     <p class="lead">Each lamp is a commit on Multi-MP3, a public project of mine, at the hour it landed, from 01:27 on 24 December 2026. At 14:29 the week was 97% used, one point short of the line, and the sprint saved its work and waited. The limit reset at 17:00. The next commit came at 17:05.</p>
   </div>
-  <div><ul class="chart" id="chart" tabindex="0" role="group" aria-label="Commits by the hour. Use the left and right arrow keys to read them one by one."></ul>
+  <div><div class="chart" id="chart" tabindex="0" role="slider" aria-label="Commits, one at a time" aria-valuemin="1" aria-valuemax="193" aria-valuenow="1"></div>
   <p class="small hint">A bigger lamp used more of the limit. Point at one, tap it, or use the arrow keys.</p>
-  <div class="read" aria-live="polite"><b id="rt"></b><p id="rs"></p><p class="small" id="rc"></p></div></div>
+  <div class="read"><b id="rt"></b><p id="rs"></p><p class="small" id="rc"></p></div></div>
 </section>
 
 <div class="guard" id="guard"><div class="wrap">
@@ -258,18 +260,19 @@ if(rm)signal();else{light([0,1,2,3]);setTimeout(signal,700);} /* a lamp test, th
 
 /* the day */
 const at=t=>new Date(t+':00Z'), t0=at('2026-12-24T01:00'), chart=$('chart'), dots=[];
-for(let h=0;h<27;h++){const li=document.createElement('li'),st=document.createElement('div'),tm=document.createElement('time');st.className='stack';
+for(let h=0;h<27;h++){const li=document.createElement('div'),st=document.createElement('div'),tm=document.createElement('time');st.className='stack';li.className='hr';
   const hour=(1+h)%24; tm.textContent=String(hour).padStart(2,'0');
   NIGHT.forEach((n,i)=>{if(Math.floor((at(n[0])-t0)/36e5)!==h)return;const d=document.createElement('i');d.style.setProperty('--s',[.5,.68,.84][n[3]??0]??1);d.dataset.i=i;dots[i]=d;st.append(d);});
-  if(h===14||h===15)li.className='wait'; li.append(st,tm);chart.append(li);}
+  if(h===14||h===15)li.className='hr wait'; li.append(st,tm);chart.append(li);}
 let cur=-1;
 function read(i){if(i===cur||!NIGHT[i])return;dots[cur]?.classList.remove('sel');cur=i;dots[i].classList.add('sel');const [t,n,s,c]=NIGHT[i];
+  chart.setAttribute('aria-valuenow',i+1);chart.setAttribute('aria-valuemax',NIGHT.length);chart.setAttribute('aria-valuetext',t.slice(11)+', '+s+', issue '+n);
   $('rt').textContent=t.slice(11);$('rs').textContent=s;$('rc').innerHTML='<a href="https://github.com/TC6IDM/Multi-MP3/issues/'+n+'">Issue '+n+'</a>'+(c==null?'':c===0?', under 1% of a five-hour window':', '+c+'% of a five-hour window');}
 read(NIGHT.findIndex(n=>n[0]==='2026-12-24T17:05'));
 /* the nearest lamp in the hour pointed at, so a finger need not hit it exactly */
-function near(e){const li=e.target.closest('li');if(!li)return;let best=-1,d=1e9;li.querySelectorAll('i').forEach(x=>{const r=x.getBoundingClientRect(),q=Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2);if(q<d){d=q;best=+x.dataset.i;}});if(d<(e.type==='click'?400:24))read(best);}
+function near(e){const li=e.target.closest('.hr');if(!li)return;let best=-1,d=1e9;li.querySelectorAll('i').forEach(x=>{const r=x.getBoundingClientRect(),q=Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2);if(q<d){d=q;best=+x.dataset.i;}});if(d<(e.type==='click'?400:24))read(best);}
 chart.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')near(e);});chart.addEventListener('click',near);
-chart.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();read(Math.min(NIGHT.length-1,Math.max(0,cur+d)));}});
+chart.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];const to=e.key==='Home'?0:e.key==='End'?NIGHT.length-1:d?cur+d:null;if(to!==null){e.preventDefault();read(Math.min(NIGHT.length-1,Math.max(0,to)));}});
 
 /* the guard: guard-rules.js is the hook's file, unchanged */
 const TRY=['git commit -m "Fix the queue (#12)"','git push -u origin sprint/tonight','git push origin main','git push --force','gh pr merge 270','npm test'];

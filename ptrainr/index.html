@@ -7,8 +7,8 @@
 <meta name="description" content="PTrainr: a training app for coaches and their clients, on the web, Android and iOS. Built by TC6IDM and Bora, alongside Claude Code. In a private pilot.">
 <link rel="icon" href="img/logo.svg">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#edf1f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0e14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fdfeff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f14" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="fonts/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* PTrainr's own identity: its desk, sheets, logo blue and navy, and Atkinson Hyperlegible.
@@ -21,7 +21,7 @@
   --hero:var(--desk);--hero-ink:var(--navy);--hero-ink-2:oklch(36% 0.016 260);--hero-accent:var(--blue);--hero-line:oklch(26% 0.03 260 / .3);--wall:.6;
   --bar:oklch(99.6% 0.002 250);--case:#10151d;
   --sans:'Atkinson Hyperlegible Next',system-ui,sans-serif;
-  --m:clamp(16px,4vw,56px);--max:1360px;--bar-h:68px;color-scheme:light;
+  --m:max(clamp(16px,4vw,56px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--max:1360px;--bar-h:68px;color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --desk:oklch(16.5% 0.014 255);--paper:oklch(21.5% 0.016 255);--ink:oklch(95% 0.006 255);--ink-2:oklch(86% 0.01 255);
@@ -51,13 +51,13 @@ a{color:inherit;text-underline-offset:.18em}
 
 /* the bar: who and what on the left, the sets counted off beside it */
 .top{position:sticky;top:0;z-index:6;background:var(--bar)}
-.top .wrap{display:flex;align-items:center;gap:clamp(12px,3vw,36px);height:var(--bar-h)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(12px,3vw,36px);min-height:var(--bar-h)}
 .id{display:flex;align-items:center;gap:10px;flex:none}
 .id img{width:34px;height:34px}
 .id .name{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:19px;text-decoration:none}
 .id .by{display:flex;align-items:center;min-height:44px;padding:0 6px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:none}
-.id .by:hover{color:var(--accent)}
-.sets{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+@media (hover:hover) and (pointer:fine){.id .by:hover{color:var(--accent)}}
+.sets{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;gap:12px}
 .sets b{font-size:15px;white-space:nowrap}
 .track{flex:1;min-width:24px;height:6px;border-radius:3px;background:var(--rule);overflow:hidden}
 .track i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .3s ease-out}
@@ -73,14 +73,14 @@ a{color:inherit;text-underline-offset:.18em}
 .hero .lede{position:relative;z-index:2;font-size:clamp(18px,1.8vw,23px);max-width:31em;margin-top:22px;color:var(--hero-ink-2)}
 .cta{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none}
-.btn:hover{background:#2b49c4}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#2b49c4}}
 .facts{position:relative;z-index:2;margin-top:18px;font-weight:600;font-size:17px;color:var(--hero-ink-2)}
 .wall{position:absolute;inset:-4% -20% auto;z-index:1;transform:rotate(-8deg);opacity:var(--wall);display:grid;gap:14px;pointer-events:none}
 .row{display:flex;gap:14px;width:max-content;animation:drift 70s linear infinite}
 .row:nth-child(2){animation-direction:reverse;animation-duration:90s}
 .row img{width:clamp(120px,15vw,210px);border-radius:16px}
 @keyframes drift{to{transform:translateX(calc((-100% - 14px)/3))}}.still .row{animation-play-state:paused}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--hero) 30%,transparent 85%);z-index:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--hero) 42%,color-mix(in oklab,var(--hero) 55%,transparent) 68%,transparent 96%);z-index:1}
 
 /* the six sets */
 .set{padding:clamp(56px,9vw,128px) 0;scroll-margin-top:var(--bar-h)}
@@ -91,7 +91,7 @@ a{color:inherit;text-underline-offset:.18em}
 .set.done .tick{background:var(--done);border-color:var(--done);color:#fff}
 .set.done .tick svg{opacity:1}
 .set.done .tick.pop{transform:scale(1.15)}
-.set h2{font-size:clamp(38px,7.2vw,96px);line-height:.95;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+.set h2{font-size:clamp(38px,7.2vw,96px);line-height:.95;letter-spacing:-.035em;font-weight:800;text-wrap:balance;overflow-wrap:break-word}
 .set p{font-size:clamp(18px,1.6vw,21px);max-width:32em;margin-top:18px}
 .set.coach{background:var(--blue);color:#fff}
 .set.coach .tick{border-color:#fff}
@@ -101,12 +101,13 @@ a{color:inherit;text-underline-offset:.18em}
 .set.navy p{color:#dfe5fa}
 .set.navy .tick{border-color:#fff}
 /* a phone: a plain dark case round the capture */
-.p{border:clamp(5px,.55vw,8px) solid var(--case);border-radius:clamp(24px,2.6vw,38px);overflow:hidden;background:var(--case)}
+.p{border:clamp(5px,.55vw,8px) solid var(--case);border-radius:clamp(24px,2.6vw,38px);overflow:hidden;background:var(--case);color:#fff}
 .p video{vertical-align:top;height:auto;aspect-ratio:390/844;object-fit:cover}
 .p img,.p video{width:100%;border-radius:clamp(18px,2vw,29px)}
 figcaption{font-size:16px;font-weight:600;line-height:1.35;margin-top:12px}
 .set.desk figcaption,.set.sheet figcaption{color:var(--ink-2)}
 .pane{border-radius:12px;overflow:hidden}
+.set .wrap>*,.set .split>*{min-width:0}
 .set .split{display:grid;gap:0 clamp(28px,5vw,72px);align-items:end}
 /* set 1: the program, with the workout it is made of laid over its corner */
 .board{position:relative;padding-bottom:clamp(36px,9vw,130px)}
@@ -116,7 +117,7 @@ figcaption{font-size:16px;font-weight:600;line-height:1.35;margin-top:12px}
 .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--m) 20px;margin:0 calc(var(--m) * -1);scrollbar-width:thin}
 .strip figure{flex:0 0 66%;max-width:290px;scroll-snap-align:center}
 .hold{font:650 16px var(--sans);min-height:44px;padding:0 16px;margin-top:10px;border:0;border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer}
-.hold:hover,.toggle:hover{background:var(--rule)}
+@media (hover:hover) and (pointer:fine){.hold:hover,.toggle:hover{background:var(--rule)}}
 /* set 3: three steps, stepping down */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,24px);align-items:start}
 .steps .p:nth-child(2){margin-top:14%}.steps .p:nth-child(3){margin-top:28%}
@@ -136,7 +137,7 @@ figcaption{font-size:16px;font-weight:600;line-height:1.35;margin-top:12px}
 footer{background:var(--navy);color:#fff;padding:36px 0 48px}
 footer nav{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:18px}
 footer a{display:inline-block;padding:10px 0}
-footer a:hover{color:var(--sky)}
+@media (hover:hover) and (pointer:fine){footer a:hover{color:var(--sky)}}
 footer p{margin:6px 0 0;color:#c9d2f2;font-size:16px}
 footer :focus-visible{outline-color:var(--sky)}
 
@@ -155,7 +156,9 @@ footer :focus-visible{outline-color:var(--sky)}
   .also ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:819px){.set .wrap.mid{grid-template-columns:1fr 1fr;gap:28px 12px}.set .wrap.mid>:first-child{grid-column:1/-1}}
-</style>
+/* a phone in the hand: no tap flash, no wait for a double tap, an answer to the press */
+html{-webkit-tap-highlight-color:transparent}a,button,label{touch-action:manipulation}button{-webkit-user-select:none;user-select:none}a:active,button:active{opacity:.7}
+</style><noscript><style>.sets,.toggle,.hold{visibility:hidden}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Multi-MP3: playlists kept as songs, all at one volume</title><meta name="description" content="Multi-MP3 keeps playlists from Spotify, Apple Music, YouTube and SoundCloud as tagged songs on your own computer, all at one volume. Open source."><meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23006d8f'/%3E%3Cpath d='M6 13v6M11 9v14M16 6v20M21 10v12M26 13v6' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-display:swap;src:url("../assets/fonts/bricolage.woff2") format('woff2')}
-:root{--bg:#f6f5f2;--ink:#171614;--soft:#e7e4dc;--teal:#006d8f;--m:clamp(16px,4vw,64px);--b:clamp(17px,.5vw + 14px,21px);--l:clamp(24px,2.2vw,36px);--xl:clamp(40px,6.4vw,104px);color-scheme:light dark}
+:root{--bg:#f6f5f2;--ink:#171614;--soft:#e7e4dc;--teal:#006d8f;--m:max(clamp(16px,4vw,64px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--b:clamp(17px,.5vw + 14px,21px);--l:clamp(24px,2.2vw,36px);--xl:clamp(40px,6.4vw,104px);color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#12110f;--ink:#f3f0e8;--soft:#262420;--teal:#6fdcec}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--b)/1.5 'Bricolage Grotesque',system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -38,7 +38,7 @@ h1,h2{font-weight:800;font-size:var(--xl);line-height:.92;letter-spacing:-.045em
 .ctl .go{display:flex;gap:10px;flex-wrap:wrap}
 .ctl button{min-height:52px;padding:0 22px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
 .ctl button:focus-visible{outline-color:var(--bg)}
-.ctl button:hover{background:#ffcc5c;color:#171614}
+@media (hover:hover) and (pointer:fine){.ctl button:hover{background:#ffcc5c;color:#171614}}
 .ctl label{display:block;font-weight:650}.ctl input{width:100%;height:44px;accent-color:#ffcc5c;margin:0}.ctl input:focus-visible{outline-color:var(--bg)}@media (prefers-color-scheme:dark){.ctl input{accent-color:#006d8f}}
 @media (min-width:900px){.said{min-height:1.6em!important;margin-bottom:0!important}}.ctl output,.said{font-weight:650}
 .said{min-height:3em;max-width:46em;padding:0 var(--m);margin:0 0 10px;display:flex;align-items:end}
@@ -56,7 +56,7 @@ h1,h2{font-weight:800;font-size:var(--xl);line-height:.92;letter-spacing:-.045em
 .run{padding:0 var(--m) clamp(72px,10vw,168px);background:linear-gradient(#0f4c5c 0 38%,transparent 38%)}
 .run .clip{max-width:1500px;margin:auto}.run .clip video{border-radius:10px}
 .run p{max-width:44em;margin-top:18px}.run .ph{display:none}
-@media (max-width:699px){.run .clip{display:none}.run .ph{display:block;max-width:320px;border:7px solid var(--ink);border-radius:36px;overflow:hidden}}.right .fig img{width:210%;max-width:none}@media (min-width:900px){.right .fig img{width:175%}}
+@media (max-width:699px){.run .clip{display:none}.run .ph{display:block;background:var(--bg);max-width:320px;border:7px solid var(--ink);border-radius:36px;overflow:hidden}}.right .fig img{width:210%;max-width:none}@media (min-width:900px){.right .fig img{width:175%}}
 .right{display:grid;gap:clamp(28px,5vw,80px);padding:0 var(--m) clamp(72px,10vw,168px);align-items:center}
 .right p{max-width:34em;margin-top:20px}.right .fig{overflow:hidden;border-radius:10px;background:var(--soft)}
 @media (min-width:900px){.right{grid-template-columns:7fr 5fr}.right .fig{margin-left:calc(var(--m)*-1);border-radius:0 10px 10px 0}}
@@ -70,7 +70,9 @@ h1,h2{font-weight:800;font-size:var(--xl);line-height:.92;letter-spacing:-.045em
 .end li b{display:block;font-size:var(--l);line-height:1.1;letter-spacing:-.03em}
 @media (min-width:700px){.end ul{grid-template-columns:repeat(2,1fr)}}@media (min-width:1100px){.end ul{grid-template-columns:repeat(4,1fr)}}
 .end nav{display:flex;gap:8px 32px;flex-wrap:wrap;margin-top:clamp(40px,6vw,96px)}.end nav a{padding:10px 0;font-weight:700}
-</style></head><body>
+/* a phone in the hand: no tap flash, no wait for a double tap, an answer to the press */
+html{-webkit-tap-highlight-color:transparent}a,button,label{touch-action:manipulation}button{-webkit-user-select:none;user-select:none}a:active,button:active{opacity:.7}
+</style><noscript><style>.said,.desk,.ctl,.pace svg,.pace .key,.clip button{display:none}.hero{padding-bottom:clamp(40px,6vw,96px)}.pace{padding-bottom:clamp(40px,6vw,96px)}</style></noscript></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><b><svg viewBox="0 0 28 24" width="28" height="24" aria-hidden="true"><path d="M2 9v6M7 5v14M12 1v22M17 6v12M22 3v18M27 9v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>multi-mp3</b><a href="../">TC6IDM</a><a href="https://github.com/TC6IDM/Multi-MP3">Source on GitHub</a></header>
 <main id="main">

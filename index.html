@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Andrew Tissi (TC6IDM): games, apps and tools</title><meta name="description" content="Andrew Tissi (TC6IDM) builds games, apps and tools: Ride The Bus, PTrainr, Multi-MP3 and claude-workflow."><meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f1ece2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171512'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='900' font-size='15' fill='%23f1ece2'%3ETC%3C/text%3E%3C/svg%3E">
@@ -10,7 +10,7 @@
 @font-face{font-family:'Bricolage Grotesque';src:url(assets/fonts/bricolage.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:'Atkinson Hyperlegible Next';src:url(ptrainr/fonts/atkinson-latin.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:'Overpass';src:url(assets/fonts/overpass.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{--bg:#f1ece2;--ink:#171512;--m:clamp(16px,3.4vw,56px)}
+:root{--bg:#f1ece2;--ink:#171512;--m:max(clamp(16px,3.4vw,56px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
 @media (prefers-color-scheme:dark){:root{--bg:#12110f;--ink:#f1ece2}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 'Overpass',system-ui,sans-serif}
@@ -34,7 +34,7 @@ a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit}
 .door{position:relative;background:var(--c);color:var(--t);overflow:hidden;min-width:0}
 .door .stage{position:relative;overflow:hidden;height:62vw;max-height:520px}
 .door .say{position:relative;padding:18px var(--m) 30px}
-.door h2{font-size:clamp(46px,14vw,84px)}
+.door h2{font-size:clamp(46px,14vw,84px);overflow-wrap:anywhere}
 .door h2 a{text-decoration:none}.door h2 a::after{content:"";position:absolute;inset:-100vh 0 0;z-index:2}
 .door p{margin-top:12px;max-width:31em}.door .go{font-weight:800;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:2px}
 .door:has(a:focus-visible)::after{content:"";position:absolute;inset:5px;border:3px solid currentColor;z-index:3;pointer-events:none}.door a:focus-visible{outline:0}
@@ -55,7 +55,7 @@ a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit}
   .door{flex:1 1 0;transition:flex-grow .5s cubic-bezier(.2,.8,.2,1)}
   .door.open{flex-grow:3.6}
   .door .stage{position:absolute;inset:0 0 auto;height:calc(100% - 250px);max-height:none}
-  .door .say{position:absolute;left:0;right:0;bottom:0;height:250px;padding:26px clamp(18px,2vw,32px) 0;background:var(--c)}
+  .door .say{position:absolute;left:0;right:0;bottom:0;height:250px;padding:26px clamp(18px,2vw,32px) 0;background:var(--c)}.door:first-child .say{padding-left:max(clamp(18px,2vw,32px),env(safe-area-inset-left,0px))}
   .door h2{font-size:clamp(34px,3.3vw,58px)}.door.cw:not(.open) h2{font-size:clamp(20px,2.05vw,40px)}.door.open h2{font-size:clamp(52px,5.4vw,96px);white-space:nowrap}
   .door:not(.open) .ph{width:min(82%,300px)}
   .door p{width:clamp(300px,34vw,520px)}.door:not(.open) p{position:absolute;opacity:0}.door.open p{transition:opacity .25s linear .2s}
@@ -68,7 +68,9 @@ a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit}
 .foot{display:flex;flex-wrap:wrap;gap:6px 40px;padding:26px var(--m) 40px;align-items:baseline}.foot p{flex:1 1 24em;max-width:46em}.me nav{margin-left:auto;display:flex;gap:28px;align-items:baseline}
 .me button{padding:8px 0;font-weight:700;border:0;background:none;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.door,.door p,.bars i,.night i{transition:none!important}}
-</style></head><body>
+/* a phone in the hand: no tap flash, no wait for a double tap, an answer to the press */
+html{-webkit-tap-highlight-color:transparent}a,button,label{touch-action:manipulation}button{-webkit-user-select:none;user-select:none}a:active,button:active{opacity:.7}
+</style><noscript><style>.mm .stage,.cw .stage,#still{display:none}</style></noscript></head><body>
 <a class="skip" href="#doors">Skip to the projects</a>
 <div class="page">
 <header class="me"><h1>TC6IDM</h1><p>I'm Andrew Tissi. I build games, apps and tools, from the maths and the data model through to the last screen.</p><nav aria-label="Elsewhere, and motion"><button type="button" id="still">Pause the motion</button><a href="https://github.com/TC6IDM">GitHub</a></nav></header>
