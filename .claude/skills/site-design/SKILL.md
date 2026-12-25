@@ -39,8 +39,7 @@ node ../claude-workflow/design/skills.mjs --repo . --install design-taste-fronte
 node ../claude-workflow/design/skills.mjs --repo . --step 2     # what to read at a step
 ```
 
-`impeccable` and `web-design-guidelines` come only when named the same way (the first downloads a program, the
-second fetches its rules at every run). Start a new session after installing, so they are listed.
+`impeccable` comes as text only, without the program it downloads. Start a new session after installing, so they are listed.
 
 ### 1. Capture the real product (Sonnet)
 - **Ride The Bus:** from the monorepo, on the spare dev pair (`GAME_PORT=3002`,
