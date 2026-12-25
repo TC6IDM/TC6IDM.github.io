@@ -46,3 +46,19 @@
 
 - The phone clip's poster (`phone-round-poster.webp`) has a thin green line along its top edge, from the capture. A media fix, not a page one.
 - In the dark scheme, while the family bars grow in, the dark ceiling label on the two near-full bars sits on the dark track for about a second until the bar reaches it.
+
+## Refresh, 2026-12-25 (TC6IDM.github.io#12)
+
+Still C, the equation, with B's route bar and blinds. What changed and why:
+- Every still and clip is retaken from the current game on a local server with a play balance. Last Stop and the held card start 0.3 s in, past a closing panel.
+- New on the page: the practice round (beside the four guesses it teaches), the five families in the mode picker, less motion on request, screen-reader wording, watching a round again, and the board in Arabic.
+- The craft clips are a phone beside two stacked clips; the old row of three left two holes.
+- 18 type sizes became 8. The entrance fades are gone; the blinds and the bars, which mean something, stay. The fonts come from this site.
+- Three lines said more than the game does and were corrected: "exactly 96%", tests replaying "every" book (they replay rounds from every one), and the room never reacting before the cards (the Boss may now, by the owner's choice).
+- The playable demo in `play/` is the November build and has no practice round. A new copy is a separate piece of work.
+
+## 2026-12-25, after a fresh review
+- Every clip can be paused: one switch under each, for all of them.
+- The chart's note names the line with the dot, which is true in both colour schemes. "Dark line, pale line" was only true in light.
+- The back-room clip starts at the table, not on the start screen, and its caption says only what it shows.
+- The demo is labelled as an earlier build: it has no practice round yet.

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>claude-workflow: how Claude works the night shift</title>
+<meta name="description" content="The rules that let Claude Code work a GitHub board by itself: what it may take, how much it may spend, and what it may never do. Try the real guard and the real budget signal.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e6ecef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b131b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' width='14' height='32' rx='7' fill='%230d1720'/%3E%3Ccircle cx='16' cy='9' r='4.4' fill='%2322c06c'/%3E%3Ccircle cx='16' cy='23' r='4.4' fill='%233a4753'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Archivo';src:url(../assets/fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --ground:#e6ecef; --field:#d3dde2; --ink:#0d1720; --ink-2:#3d4c58;
+  --head:#0d1720; --off:#25323d; --green:#22c06c; --yellow:#ffc21a; --red:#ea3038;
+  --track:#8fa1ad; --focus:#0d1720;
+  --m:max(clamp(18px,4vw,64px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)); --gap:clamp(88px,13vw,190px);
+}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#0b131b; --field:#15212c; --ink:#e9eff2; --ink-2:#a9b8c2; --head:#04080c; --off:#1d2933; --track:#52626e; --focus:#ffc21a;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--ground);color:var(--ink);font:430 18px/1.55 'Archivo',system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:4px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:var(--m);top:12px;background:var(--ink);color:var(--ground);padding:10px 16px;z-index:9}
+.wrap{max-width:1480px;margin-inline:auto;padding-inline:var(--m)}
+h1,h2{margin:0;font-weight:800;font-stretch:112%;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(46px,8.1vw,136px);line-height:.92}
+h2{font-size:clamp(38px,5.6vw,92px);line-height:.96}
+p{margin:0}
+.lead{font-size:clamp(19px,1.5vw,24px);line-height:1.45;max-width:34em}
+.small{font-size:16px;color:var(--ink-2)}
+/* bar */
+.bar{position:sticky;top:0;z-index:5;background:var(--ground)}
+.bar .wrap{display:flex;align-items:center;gap:28px;min-height:64px}
+.id{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0}
+.id svg{flex:none}
+.id b{display:block;font-weight:750;line-height:1.1}
+.id a{display:inline-block;padding:3px 0;font-size:14px;line-height:1.3;color:var(--ink-2);text-decoration:none}
+@media (hover:hover) and (pointer:fine){.id a:hover{text-decoration:underline}}
+.bar nav{display:flex;gap:4px}
+.bar nav a{padding:12px;text-decoration:none;font-weight:600;font-size:16px}
+@media (hover:hover) and (pointer:fine){.bar nav a:hover{text-decoration:underline}}
+@media (max-width:820px){.bar nav{display:none}}
+/* hero */
+.hero{display:grid;gap:clamp(28px,4vw,72px);padding-top:clamp(20px,3vw,48px);align-items:center}
+.hero .say{display:grid;gap:clamp(20px,2.2vw,34px)}
+.post{background:var(--head);border-radius:999px;display:flex;justify-content:space-between;padding:12px;gap:10px}
+.lamp{flex:1;aspect-ratio:1;border-radius:50%;background:var(--off);transition:background-color .22s linear}
+.lamp.on.y{background:var(--yellow)}.lamp.on.g{background:var(--green)}.lamp.on.r{background:var(--red)}
+@media (min-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr) clamp(130px,min(17.2vw,calc((100svh - 190px)/4.25)),270px)}
+  .post{flex-direction:column;padding:18px;gap:16px}
+  .lamp{flex:none;width:100%}
+}
+@media (max-width:899px){.hero{gap:22px}.hero .say{display:contents}.post{order:1}.verdict{order:2}.sliders{order:3}.hero .small{order:4}}
+.verdict{display:grid;gap:6px}
+.verdict b{font-size:clamp(44px,4.6vw,76px);line-height:1;font-weight:850;font-stretch:120%;letter-spacing:-.03em}
+.verdict span{font-size:clamp(19px,1.5vw,24px);font-weight:600;line-height:1.3}
+.sliders{display:grid;gap:18px 40px;max-width:760px}
+@media (min-width:640px){.sliders{grid-template-columns:1fr 1fr}}
+.sliders label{display:grid;gap:4px;font-weight:650}
+.sliders output{font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--track)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--track)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--ink);border:0}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--ink);border:0}
+section{padding-top:var(--gap)}
+/* the day */
+.day-head{display:grid;gap:22px 64px}
+@media (min-width:980px){.day-head{grid-template-columns:7fr 5fr;align-items:end}}
+.chart{margin:clamp(28px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:0 4px;touch-action:pan-y;cursor:crosshair}
+.chart .hr{display:grid;grid-template-rows:1fr auto;min-height:clamp(230px,24vw,360px)}
+.chart .stack{display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:3px;justify-content:center}
+.chart i{width:calc(50% - 2px);aspect-ratio:1;border-radius:50%;background:var(--green);transform:scale(var(--s));transition:background-color .12s linear}
+.chart i.sel{background:var(--ink);transform:scale(1.12)}
+.chart time{margin-top:8px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.chart .wait .stack{background:var(--red);border-radius:999px;width:14px;margin:0 auto;align-self:stretch}
+.hint{margin-top:16px}
+.read{display:grid;gap:4px 28px;grid-template-columns:auto 1fr;align-items:baseline;margin-top:24px;background:var(--field);padding:20px 24px;border-radius:14px;min-height:112px}
+.read b{font-size:clamp(28px,2.6vw,42px);line-height:1;font-variant-numeric:tabular-nums;font-stretch:112%}
+.read p{font-weight:600;line-height:1.35}
+.read .small{grid-column:2;font-weight:430}
+@media (max-width:760px){
+  .chart{grid-template-columns:1fr;gap:5px}
+  .chart .hr{min-height:0;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto;align-items:center}
+  .chart time{order:-1;margin:0;text-align:left}
+  .chart .stack{flex-wrap:nowrap;justify-content:flex-start;gap:2px;min-height:15px}
+  .chart i{width:15px;flex:0 1 15px}
+  .chart .wait .stack{width:100%;height:9px;min-height:9px;margin:0;align-self:center}
+  .read{grid-template-columns:1fr;min-height:168px;position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.read .small{grid-column:1}
+}
+/* the guard */
+.guard{margin-top:var(--gap);padding:clamp(64px,9vw,136px) 0;background:var(--head);color:#e9eff2;--focus:#ffc21a}
+.guard .wrap{display:grid;gap:clamp(32px,5vw,88px)}
+@media (min-width:980px){.guard .wrap{grid-template-columns:6fr 6fr;align-items:start}}
+.guard .lead{margin-top:24px}
+.try{display:grid;gap:20px}
+.try label,.try legend{font-weight:650}
+.try input[type=text]{width:100%;margin-top:8px;height:60px;border:0;border-radius:12px;padding:0 18px;background:#e9eff2;color:#0d1720;font:500 18px/1 ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{min-height:44px;border:0;border-radius:999px;padding:8px 16px;background:#22303c;color:#e9eff2;font:500 16px/1.2 ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace;cursor:pointer}
+@media (hover:hover) and (pointer:fine){.picks button:hover{background:#31424f}}.picks button[aria-pressed=true]{background:#e9eff2;color:#0d1720}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px}
+fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer}
+fieldset input{width:24px;height:24px;accent-color:#22c06c;margin:0}
+.answer{display:grid;grid-template-columns:clamp(64px,7vw,104px) 1fr;gap:22px;align-items:center;min-height:176px}
+.answer .lamp{background:#25323d}
+.answer b{display:block;font-size:clamp(30px,3.2vw,50px);line-height:1.02;font-weight:800;font-stretch:112%;letter-spacing:-.025em}
+.answer p{margin-top:8px;color:#c4d0d8;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.answer #gr{color:#e9eff2;font-size:19px;font-weight:600}.answer{align-items:start!important}
+/* nobody answered */
+.quiet{display:grid;gap:32px 72px}.quiet>*,.slip p{min-width:0}
+@media (min-width:980px){.quiet{grid-template-columns:5fr 7fr;align-items:center}}
+.slips{display:grid;gap:14px}
+.slip{background:var(--field);border-radius:14px;padding:20px 24px;display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:baseline}
+.slip time{font-weight:800;font-size:24px;font-variant-numeric:tabular-nums;font-stretch:108%}
+.quiet .lead{margin-top:22px}
+/* never */
+.never ul{list-style:none;margin:clamp(28px,4vw,56px) 0 0;padding:0;display:grid;gap:clamp(12px,1.4vw,22px)}
+.never li{display:grid;grid-template-columns:clamp(26px,3.2vw,54px) 1fr;gap:clamp(14px,1.8vw,30px);align-items:center;font-size:clamp(24px,3.4vw,56px);line-height:1.06;font-weight:750;letter-spacing:-.028em;font-stretch:106%}
+.never li::before{content:"";aspect-ratio:1;border-radius:50%;background:var(--red)}
+/* the library */
+.lib .cols{display:grid;gap:22px 64px}
+@media (min-width:980px){.lib .cols{grid-template-columns:7fr 5fr;align-items:end}}
+.lines{margin-top:clamp(28px,4vw,60px);display:grid;gap:10px;list-style:none;padding:0}
+.lines li{display:flex;flex-wrap:wrap;align-items:center}
+.lines li::before{content:"";flex:none;width:clamp(20px,11vw,170px);height:10px;background:var(--ink);border-radius:5px 0 0 5px}
+.lines li>span,.lines li>a{background:var(--ink);color:var(--ground);border-radius:999px;padding:10px 24px;font-weight:700;font-size:clamp(20px,2.2vw,34px);letter-spacing:-.02em;text-decoration:none;line-height:1.2}
+@media (hover:hover) and (pointer:fine){.lines li>a:hover{background:var(--green);color:#0d1720}}
+.lines li small{flex:1 1 7em;padding-left:18px;font-size:16px;line-height:1.35;color:var(--ink-2)}
+.small a{display:inline-block;padding:4px 0}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(36px,4vw,56px)}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--ground);font-weight:700;text-decoration:none}
+.btn.two{background:var(--field);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--green);color:#0d1720}}
+.btn:active{transform:scale(.98)}
+footer{margin-top:var(--gap);background:var(--field);padding:44px 0 56px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:12px}
+footer nav a{font-weight:650;padding:10px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* a phone in the hand: no tap flash, no wait for a double tap, an answer to the press */
+html{-webkit-tap-highlight-color:transparent}a,button,label{touch-action:manipulation}button{-webkit-user-select:none;user-select:none}a:active,button:active{opacity:.7}
+</style><noscript><style>.post,.verdict,.sliders,.hero .small,.chart,.hint,.read,.try{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="wrap">
+  <div class="id">
+    <svg width="18" height="44" viewBox="0 0 18 44" aria-hidden="true"><rect width="18" height="44" rx="9" fill="var(--head)"/><circle cx="9" cy="9" r="3.6" fill="var(--off)"/><circle cx="9" cy="18" r="3.6" fill="var(--green)"/><circle cx="9" cy="27" r="3.6" fill="var(--off)"/><circle cx="9" cy="36" r="3.6" fill="var(--off)"/></svg>
+    <span><b>claude-workflow</b><a href="../">TC6IDM</a></span>
+  </div>
+  <nav aria-label="On this page"><a href="#day">The day</a><a href="#guard">The guard</a><a href="#never">Never</a><a href="#library">The library</a></nav>
+</div></header>
+
+<main id="main">
+<div class="wrap hero">
+  <div class="say">
+    <h1>Claude works the night shift.</h1>
+    <p class="lead">claude-workflow is the rule book it works under: which issues it may take from a GitHub board, how much of the usage limit it may spend, and what it may never do. Like a railway, it runs unattended because the signals can stop it.</p>
+    <div class="verdict" role="status"><b id="v">GO</b><span id="vt">Take the next issue.</span></div>
+    <div class="sliders">
+      <label><span>Five-hour window used: <output id="so">42</output>%</span><input id="s" type="range" min="0" max="100" value="42"></label>
+      <label><span>Week used: <output id="wo">17</output>%</span><input id="w" type="range" min="0" max="100" value="17"></label>
+    </div>
+    <p class="small">Move them. A sprint is one unattended run. Claude's usage limit refills every five hours and every week, and a sprint reads both before each issue.</p>
+  </div>
+  <div class="post" id="post" aria-hidden="true"><span class="lamp y"></span><span class="lamp g"></span><span class="lamp y"></span><span class="lamp r"></span></div>
+</div>
+
+<section id="day" class="wrap">
+  <div class="day-head">
+    <h2>193 issues in 27 hours.</h2>
+    <p class="lead">Each lamp is a commit on Multi-MP3, a public project of mine, at the hour it landed, from 01:27 on 24 December 2026. At 14:29 the week was 97% used, one point short of the line, and the sprint saved its work and waited. The limit reset at 17:00. The next commit came at 17:05.</p>
+  </div>
+  <div><div class="chart" id="chart" tabindex="0" role="slider" aria-label="Commits, one at a time" aria-valuemin="1" aria-valuemax="193" aria-valuenow="1"></div>
+  <p class="small hint">A bigger lamp used more of the limit. Point at one, tap it, or use the arrow keys.</p>
+  <div class="read"><b id="rt"></b><p id="rs"></p><p class="small" id="rc"></p></div></div>
+</section>
+
+<div class="guard" id="guard"><div class="wrap">
+  <div>
+    <h2>Try to get past the guard.</h2>
+    <p class="lead">Before Claude runs a git command, a hook reads it and decides. This is that hook's own file, running in your browser. Type a command, or take one of these.</p>
+  </div>
+  <div class="try">
+    <label>Command<input type="text" id="cmd" value="git push origin main" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <div class="picks" id="picks"></div>
+    <fieldset><legend class="skip">Where it runs</legend>
+      <label><input type="radio" name="where" value="sprint" checked>During a sprint, on its branch</label>
+      <label><input type="radio" name="where" value="main">On main, no sprint</label>
+    </fieldset>
+    <div class="answer" role="status"><span class="lamp" id="gl" aria-hidden="true"></span><div><b id="gd"></b><p id="gr"></p><p id="gq"></p></div></div>
+  </div>
+</div></div>
+
+<section class="wrap quiet">
+  <div>
+    <h2>Nobody answered. It moved on.</h2>
+    <p class="lead">A question never holds up the night. It goes on the pull request, waits fifteen minutes, and the sprint skips that step and carries on. By morning there is one list of decisions to read.</p>
+  </div>
+  <div class="slips">
+    <div class="slip"><time datetime="2026-12-24T01:34-05:00">01:34</time><p>Permission needed (P1). Reply <b>allow</b> or <b>deny</b> within 15 minutes.</p></div>
+    <div class="slip"><time datetime="2026-12-24T01:49-05:00">01:49</time><p>No answer to P1 in 15 minutes: the sprint skips it for now. Reply <b>allow P1</b> any time and its next pass puts it back.</p></div>
+    <p class="small">From <a href="https://github.com/TC6IDM/Multi-MP3/pull/270">that sprint's pull request</a>.</p>
+  </div>
+</section>
+
+<section class="wrap never" id="never">
+  <h2>What a sprint never does.</h2>
+  <ul>
+    <li>Merge its own work</li>
+    <li>Push to main without a yes</li>
+    <li>Close an issue</li>
+    <li>Start on a stranger's issue without a yes</li>
+    <li>Send a message to a person</li>
+  </ul>
+</section>
+
+<section class="wrap lib" id="library">
+  <div class="cols">
+    <h2>One library, five projects.</h2>
+    <p class="lead">A rule is changed once, tested, and sent down every line as a pull request. Each project pins the version it has, with a fingerprint of every file. There have been 55 versions since 19 November 2026.</p>
+  </div>
+  <ul class="lines">
+    <li><a href="../ride-the-bus/">Ride The Bus</a><small>card game, private source</small></li>
+    <li><a href="../ptrainr/">PTrainr</a><small>training app, private source</small></li>
+    <li><a href="../multi-mp3/">Multi-MP3</a><small>playlist downloader, open source</small></li>
+    <li><a href="https://github.com/TC6IDM/EzAutoApply">EzAutoApply</a><small>browser extension, open source</small></li>
+    <li><a href="../">This site</a><small>open source</small></li>
+  </ul>
+  <div class="act"><a class="btn" href="https://github.com/TC6IDM/claude-workflow">Read the source on GitHub</a><a class="btn two" href="https://github.com/TC6IDM/Multi-MP3/pull/270">See a real sprint</a></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Elsewhere"><a href="../">Back to the portfolio</a><a href="https://github.com/TC6IDM">GitHub: TC6IDM</a></nav>
+  <p class="small">Built by TC6IDM alongside Claude Code.</p>
+</div></footer>
+
+<script type="module">
+import { judge } from './kit/verdict.js';
+import { decide, isMerge, isForcePush } from './kit/guard-rules.js';
+import { NIGHT } from './kit/night.js';
+const $=id=>document.getElementById(id), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* the signal: UK four-aspect order from the top is yellow, green, yellow, red; both yellows is the first caution */
+const SAY={GO:'Take the next issue.',SMALL:'Small issues only, one by one.',WRAP:'Start nothing new. Finish what is open.',STOP:'Save everything, push it, wait for the reset.'};
+const LIT={GO:[1],SMALL:[0,2],WRAP:[2],STOP:[3]}, lamps=[...$('post').children];
+function light(on){lamps.forEach((l,i)=>l.classList.toggle('on',on.includes(i)));}
+function signal(){const v=judge(+$('s').value,+$('w').value);$('so').textContent=$('s').value;$('wo').textContent=$('w').value;
+  if($('v').textContent!==v){$('v').textContent=v;$('vt').textContent=SAY[v];} light(LIT[v]);}
+$('s').addEventListener('input',signal);$('w').addEventListener('input',signal);
+if(rm)signal();else{light([0,1,2,3]);setTimeout(signal,700);} /* a lamp test, then the reading */
+
+/* the day */
+const at=t=>new Date(t+':00Z'), t0=at('2026-12-24T01:00'), chart=$('chart'), dots=[];
+for(let h=0;h<27;h++){const li=document.createElement('div'),st=document.createElement('div'),tm=document.createElement('time');st.className='stack';li.className='hr';
+  const hour=(1+h)%24; tm.textContent=String(hour).padStart(2,'0');
+  NIGHT.forEach((n,i)=>{if(Math.floor((at(n[0])-t0)/36e5)!==h)return;const d=document.createElement('i');d.style.setProperty('--s',[.5,.68,.84][n[3]??0]??1);d.dataset.i=i;dots[i]=d;st.append(d);});
+  if(h===14||h===15)li.className='hr wait'; li.append(st,tm);chart.append(li);}
+let cur=-1;
+function read(i){if(i===cur||!NIGHT[i])return;dots[cur]?.classList.remove('sel');cur=i;dots[i].classList.add('sel');const [t,n,s,c]=NIGHT[i];
+  chart.setAttribute('aria-valuenow',i+1);chart.setAttribute('aria-valuemax',NIGHT.length);chart.setAttribute('aria-valuetext',t.slice(11)+', '+s+', issue '+n);
+  $('rt').textContent=t.slice(11);$('rs').textContent=s;$('rc').innerHTML='<a href="https://github.com/TC6IDM/Multi-MP3/issues/'+n+'">Issue '+n+'</a>'+(c==null?'':c===0?', under 1% of a five-hour window':', '+c+'% of a five-hour window');}
+read(NIGHT.findIndex(n=>n[0]==='2026-12-24T17:05'));
+/* the nearest lamp in the hour pointed at, so a finger need not hit it exactly */
+function near(e){const li=e.target.closest('.hr');if(!li)return;let best=-1,d=1e9;li.querySelectorAll('i').forEach(x=>{const r=x.getBoundingClientRect(),q=Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2);if(q<d){d=q;best=+x.dataset.i;}});if(d<(e.type==='click'?400:24))read(best);}
+chart.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')near(e);});chart.addEventListener('click',near);
+chart.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];const to=e.key==='Home'?0:e.key==='End'?NIGHT.length-1:d?cur+d:null;if(to!==null){e.preventDefault();read(Math.min(NIGHT.length-1,Math.max(0,to)));}});
+
+/* the guard: guard-rules.js is the hook's file, unchanged */
+const TRY=['git commit -m "Fix the queue (#12)"','git push -u origin sprint/tonight','git push origin main','git push --force','gh pr merge 270','npm test'];
+const OUT={allow:['g','Allowed'],ask:['y','Asks the owner first'],deny:['r','Refused']};
+$('picks').append(...TRY.map(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{$('cmd').value=c;guard();};return b;}));
+/* one plain sentence for each decision; the hook's own words go under it */
+const plain=(r,cmd)=>r.decision==='allow'?'A sprint may commit and push on its own branch.':r.decision==='ask'?'This reaches main, or is outside a sprint, so it needs a yes each time.':isForcePush(cmd)?'It would rewrite work that is already on GitHub.':isMerge(cmd)?'A sprint never merges. The owner does.':'The branch has to be named.';
+function guard(){const cmd=$('cmd').value,main=document.querySelector('[name=where]:checked').value==='main',now=Date.now(),branch=main?'main':'sprint/tonight';
+  const state=main?null:{branch,startedAt:new Date(now).toISOString(),readings:[{at:new Date(now).toISOString()}],pr:270};
+  const r=decide(cmd,{branch,state,now,name:'this project',prefix:'site'}),o=r?OUT[r.decision]:['','Not the guard\'s business'];
+  $('gl').className='lamp on '+o[0];$('gd').textContent=o[1];$('gr').textContent=r?plain(r,cmd):cmd.trim()?'The guard has no rule for this here, so Claude Code\'s normal permissions apply.':'Type a command.';$('gq').textContent=r?'The hook says: "'+r.reason+'"':'';
+  [...$('picks').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===cmd));}
+$('cmd').addEventListener('input',guard);document.querySelectorAll('[name=where]').forEach(r=>r.addEventListener('change',guard));guard();
+</script>
+</body>
+</html>

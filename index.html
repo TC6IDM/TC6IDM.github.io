@@ -1,81 +1,118 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TC6IDM</title>
-<meta name="description" content="Two projects by TC6IDM: Ride The Bus, a card game for the Stake Engine platform, and PTrainr, a training app for coaches and clients.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Andrew Tissi (TC6IDM): games, apps and tools</title><meta name="description" content="Andrew Tissi (TC6IDM) builds games, apps and tools: Ride The Bus, PTrainr, Multi-MP3 and claude-workflow."><meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1ece2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171512'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='900' font-size='15' fill='%23f1ece2'%3ETC%3C/text%3E%3C/svg%3E">
-<meta name="color-scheme" content="light dark">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{
-  --ground:#f1ece2; --card:#e6dfd2; --edge:#cfc6b5; --ink:#171512; --ink-2:#575145; --focus:#8a6410;
-  --m:clamp(16px,4vw,56px);
-  --display:'Big Shoulders Display','Overpass',sans-serif; --body:'Overpass',system-ui,sans-serif;
+@font-face{font-family:'Archivo';src:url(assets/fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'Big Shoulders';src:url(assets/fonts/bigshoulders.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url(assets/fonts/bricolage.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible Next';src:url(ptrainr/fonts/atkinson-latin.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Overpass';src:url(assets/fonts/overpass.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#f1ece2;--ink:#171512;--m:max(clamp(16px,3.4vw,56px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+@media (prefers-color-scheme:dark){:root{--bg:#12110f;--ink:#f1ece2}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 'Overpass',system-ui,sans-serif}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}img,video{display:block}
+a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:9}
+.rtb h2{font:900 1em/.86 'Big Shoulders','Overpass',sans-serif;letter-spacing:-.02em}
+.pt h2{font:800 1em/.92 'Atkinson Hyperlegible Next',sans-serif;letter-spacing:-.04em}
+.mm h2{font:800 1em/.92 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em}
+.cw h2{font:800 .84em/.95 'Archivo',sans-serif;font-stretch:112%;letter-spacing:-.04em}
+.rtb{--c:#0e2e1e;--t:#f5d78c}.pt{--c:#3659e3;--t:#fff}.mm{--c:#ffcc5c;--t:#171614}.cw{--c:#0d1720;--t:#e9eff2}
+
+/* the first screen: a line about the maker, then four doors, one open */
+.page{min-height:100svh;display:flex;flex-direction:column}
+.me{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px clamp(20px,4vw,64px);padding:clamp(18px,2.2vw,30px) var(--m)}
+.me h1{font:900 clamp(44px,4.6vw,76px)/.9 'Big Shoulders','Overpass',sans-serif;letter-spacing:-.01em}
+.me p{font-size:clamp(18px,1.3vw,22px);line-height:1.35;font-weight:600;max-width:36em;flex:1 1 20em}
+.me a{padding:8px 0;font-weight:700}
+.doors{display:flex;flex-direction:column}
+.door{position:relative;background:var(--c);color:var(--t);overflow:hidden;min-width:0}
+.door .stage{position:relative;overflow:hidden;height:62vw;max-height:520px}
+.door .say{position:relative;padding:18px var(--m) 30px}
+.door h2{font-size:clamp(46px,14vw,84px);overflow-wrap:anywhere}
+.door h2 a{text-decoration:none}.door h2 a::after{content:"";position:absolute;inset:-100vh 0 0;z-index:2}
+.door p{margin-top:12px;max-width:31em}.door .go{font-weight:800;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:2px}
+.door:has(a:focus-visible)::after{content:"";position:absolute;inset:5px;border:3px solid currentColor;z-index:3;pointer-events:none}.door a:focus-visible{outline:0}
+.rtb video{width:100%;height:100%;object-fit:cover}
+.pt .stage{display:flex;justify-content:center;gap:clamp(12px,2vw,28px);padding-top:28px}
+.pt .ph{flex:none;width:clamp(170px,20vw,300px);height:max-content;border:7px solid #10151d;border-radius:34px;overflow:hidden;background:#10151d}.pt .ph video,.pt .ph img{width:100%;height:auto}
+.pt .ph+.ph{margin-top:60px}
+.tag{display:none}
+/* PTrainr's own Day and Night, by the device's setting */
+.pt .v-night{display:none}@media (prefers-color-scheme:dark){.pt .v-day{display:none}.pt .v-night{display:block}}
+.bars{position:absolute;inset:28px var(--m) 0;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end}
+.bars span{height:100%;display:flex;flex-direction:column-reverse;gap:3px}.bars i{flex:0 0 calc((100% - 51px)/18);border-radius:2px;background:var(--k);opacity:0;transition:opacity .12s linear}.bars i.on{opacity:1}
+.cw .stage{container-type:size}.night{--dot:min(12px,(100cqw - 2*var(--m))/27 - 3px,(100cqh - 28px)/18 - 3px);position:absolute;inset:28px var(--m) 0;display:grid;grid-template-columns:repeat(27,1fr);gap:0 3px;align-items:end}
+.night span{height:100%;display:flex;flex-direction:column-reverse;gap:3px;align-items:center}.night i{flex:none;width:var(--dot);height:var(--dot);border-radius:50%;background:#22c06c;opacity:.16;transition:opacity .2s linear}.night i.on{opacity:1}.night b{width:var(--dot);height:62%;background:#ea3038;border-radius:8px;align-self:center}
+@media (min-width:900px){
+  .page{height:100svh;min-height:620px}
+  .doors{flex:1;flex-direction:row;min-height:0}
+  .door{flex:1 1 0;transition:flex-grow .5s cubic-bezier(.2,.8,.2,1)}
+  .door.open{flex-grow:3.6}
+  .door .stage{position:absolute;inset:0 0 auto;height:calc(100% - 250px);max-height:none}
+  .door .say{position:absolute;left:0;right:0;bottom:0;height:250px;padding:26px clamp(18px,2vw,32px) 0;background:var(--c)}.door:first-child .say{padding-left:max(clamp(18px,2vw,32px),env(safe-area-inset-left,0px))}
+  .door h2{font-size:clamp(34px,3.3vw,58px)}.door.cw:not(.open) h2{font-size:clamp(20px,2.05vw,40px)}.door.open h2{font-size:clamp(52px,5.4vw,96px);white-space:nowrap}
+  .door:not(.open) .ph{width:min(82%,300px)}
+  .door p{width:clamp(300px,34vw,520px)}.door:not(.open) p{position:absolute;opacity:0}.door.open p{transition:opacity .25s linear .2s}
+  .door:not(.open) .tag{display:block;margin-top:12px;font-weight:600;line-height:1.3}
+  .door:not(.open) .pt-b{display:none}
+  .rtb video{position:absolute;left:50%;top:0;width:auto;min-width:100%;height:100%;aspect-ratio:16/9;max-width:none;transform:translateX(-50%);object-position:50% 0}
+  .door:not(.open) .night span:nth-child(3n+1),.door:not(.open) .night span:nth-child(3n+2){display:none}.door:not(.open) .night{grid-template-columns:repeat(9,1fr);--dot:min(12px,(100cqw - 2*var(--m))/9 - 3px,(100cqh - 28px)/18 - 3px)}
+  .door:not(.open) .bars span:nth-child(n+7){display:none}.door:not(.open) .bars{grid-template-columns:repeat(6,1fr)}
 }
-@media (prefers-color-scheme:dark){:root{
-  --ground:#12110f; --card:#1c1a17; --edge:#35312a; --ink:#f1ece2; --ink-2:#b5ad9e; --focus:#f5d78c;
-}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.55 var(--body)}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
-.skip{position:absolute;left:-9999px}
-.skip:focus{left:var(--m);top:12px;background:var(--ink);color:var(--ground);padding:8px 14px;z-index:5}
-.wrap{max-width:1360px;margin:0 auto;padding:0 var(--m)}
-header{padding:clamp(40px,9vw,120px) 0 clamp(28px,5vw,64px)}
-h1{margin:0;font:900 clamp(72px,17vw,240px)/.82 var(--display);letter-spacing:-.01em}
-.lede{margin:24px 0 0;max-width:34em;font-size:clamp(19px,1.2vw + 14px,26px);line-height:1.35;font-weight:600}
-.projects{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:1fr;padding-bottom:clamp(48px,8vw,112px)}
-@media (min-width:900px){.projects{grid-template-columns:1fr 1fr}}
-.project{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--edge)}
-.shot{aspect-ratio:16/9;background:#0b2016;overflow:hidden}
-.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.shot.none{display:grid;place-items:center;background:var(--edge);color:var(--ink-2);font-weight:600}
-.text{padding:clamp(18px,2.4vw,32px)}
-h2{margin:0;font:900 clamp(40px,4vw + 16px,72px)/.9 var(--display)}
-h2 a{text-decoration:none}
-h2 a::after{content:"";position:absolute;inset:0}
-.text p{margin:12px 0 0;color:var(--ink-2);max-width:32em}
-.go{display:inline-block;margin-top:18px;font-weight:800;color:var(--ink);border-bottom:2px solid currentColor}
-.soon{display:inline-block;margin-top:18px;font-weight:800;color:var(--ink-2)}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.project:hover .shot img{transform:scale(1.03)}}
-footer{border-top:1px solid var(--edge);padding:28px 0 48px;color:var(--ink-2);font-size:16px}
-footer a{color:var(--ink);font-weight:800}
-</style>
-</head>
-<body>
-<a class="skip" href="#projects">Skip to the projects</a>
-<div class="wrap">
-  <header>
-    <h1>TC6IDM</h1>
-    <p class="lede">Two projects. The source of both is private, so these pages show the work.</p>
-  </header>
-  <main id="projects" class="projects">
-    <article class="project">
-      <div class="shot"><img src="ride-the-bus/media/takeover-max-still.webp" width="1280" height="720" alt="The Ride The Bus table at a Max Win: four cards fanned over a crimson Max Win board reading $1,354.20 of demo money, chips in the air."></div>
-      <div class="text">
-        <h2><a href="ride-the-bus/">Ride The Bus</a></h2>
-        <p>A four-guess card game for the Stake Engine platform. A Python maths package prices 257 modes from one equation, and a Svelte client replays them. In development.</p>
-        <span class="go" aria-hidden="true">Open the project</span>
-      </div>
-    </article>
-    <article class="project">
-      <div class="shot"><img src="ptrainr/img/desk-trainer-client-day.webp" width="1600" height="956" alt="PTrainr on a desktop: a coach's page for one client, with the next workouts and the finished ones."></div>
-      <div class="text">
-        <h2><a href="ptrainr/">PTrainr</a></h2>
-        <p>A training app for coaches and their clients, on the web, Android and iOS. The coach writes the workout; the client logs it set by set. In a private pilot.</p>
-        <span class="go" aria-hidden="true">Open the project</span>
-      </div>
-    </article>
-  </main>
-  <footer>
-    <a href="https://github.com/TC6IDM">github.com/TC6IDM</a>
-  </footer>
-</div>
-</body>
-</html>
+.foot{display:flex;flex-wrap:wrap;gap:6px 40px;padding:26px var(--m) 40px;align-items:baseline}.foot p{flex:1 1 24em;max-width:46em}.me nav{margin-left:auto;display:flex;gap:28px;align-items:baseline}
+.me button{padding:8px 0;font-weight:700;border:0;background:none;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.door,.door p,.bars i,.night i{transition:none!important}}
+/* a phone in the hand: no tap flash, no wait for a double tap, an answer to the press */
+html{-webkit-tap-highlight-color:transparent}a,button,label{touch-action:manipulation}button{-webkit-user-select:none;user-select:none}a:active,button:active{opacity:.7}
+</style><noscript><style>.mm .stage,.cw .stage,#still{display:none}</style></noscript></head><body>
+<a class="skip" href="#doors">Skip to the projects</a>
+<div class="page">
+<header class="me"><h1>TC6IDM</h1><p>I'm Andrew Tissi. I build games, apps and tools, from the maths and the data model through to the last screen.</p><nav aria-label="Elsewhere, and motion"><button type="button" id="still">Pause the motion</button><a href="https://github.com/TC6IDM">GitHub</a></nav></header>
+<main class="doors" id="doors">
+<article class="door rtb open"><div class="stage"><video muted loop playsinline preload="none" width="1280" height="720" poster="ride-the-bus/media/round-classic-poster.webp" aria-label="A round of Ride The Bus on demo money: four cards turn on a table."><source src="ride-the-bus/media/round-classic.webm" type="video/webm"><source src="ride-the-bus/media/round-classic.mp4" type="video/mp4"></video></div>
+<div class="say"><h2><a href="ride-the-bus/">Ride The Bus</a></h2><span class="tag" aria-hidden="true">Card game</span><p>A four-guess card game for the Stake Engine platform, 257 modes priced from one equation. In development, shown on demo money. <span class="go">See the game</span></p></div></article>
+<article class="door pt"><div class="stage"><div class="ph"><video class="v-day" muted loop playsinline preload="none" width="390" height="844" poster="ptrainr/img/ticking-day.webp" aria-label="Sets being ticked off in PTrainr's workout logger."><source src="ptrainr/img/ticking-day.webm" type="video/webm"><source src="ptrainr/img/ticking-day.mp4" type="video/mp4"></video><video class="v-night" muted loop playsinline preload="none" width="390" height="844" poster="ptrainr/img/ticking-night.webp" aria-label="Sets being ticked off in PTrainr's workout logger."><source src="ptrainr/img/ticking-night.webm" type="video/webm"><source src="ptrainr/img/ticking-night.mp4" type="video/mp4"></video></div><div class="ph pt-b"><picture><source media="(prefers-color-scheme: dark)" srcset="ptrainr/img/app-progress-night.webp"><img src="ptrainr/img/app-progress-day.webp" width="640" height="1386" alt="" loading="lazy"></picture></div></div>
+<div class="say"><h2><a href="ptrainr/">PTrainr</a></h2><span class="tag" aria-hidden="true">Training app</span><p>A training app for coaches and the people they train, on the web, Android and iOS. In a private pilot. <span class="go">See the app</span></p></div></article>
+<article class="door mm"><div class="stage"><div class="bars" aria-hidden="true"></div></div>
+<div class="say"><h2><a href="multi-mp3/">Multi-MP3</a></h2><span class="tag" aria-hidden="true">Playlist keeper</span><p>Keeps playlists as tagged songs in a folder, all at one volume. Open source. <span class="go">Level some songs</span></p></div></article>
+<article class="door cw"><div class="stage"><div class="night" aria-hidden="true"></div></div>
+<div class="say"><h2><a href="claude-workflow/">claude-workflow</a></h2><span class="tag" aria-hidden="true">Rules for Claude</span><p>The rules Claude works under when it works through the night alone. Each light is a real commit. Open source. <span class="go">See the night shift</span></p></div></article>
+</main></div>
+<footer class="foot"><p>I built Ride The Bus, Multi-MP3 and claude-workflow on my own, alongside Claude Code, and PTrainr with Bora. The source of Ride The Bus and PTrainr is private, so their pages show the work.</p></footer>
+<script src="multi-mp3/kit.js"></script>
+<script type="module">
+import { NIGHT } from './claude-workflow/kit/night.js';
+const rm=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width:900px)'),doors=[...document.querySelectorAll('.door')],still=document.getElementById('still');
+let moving=!rm.matches,seen=new Set();
+// Multi-MP3: twelve invented songs, levelled by the app's own rule
+const S=[[-20.6,-7.4],[-7.9,0],[-12.2,-.8],[-22.4,-3.2],[-6.8,0],[-16.9,-5.1],[-9.6,-.2],[-18.8,-6.6],[-14.3,-1.6],[-10.7,-.4],[-8.6,0],[-19.4,-2.1]],K=['#0f7f97','#d5263c','#171614','#3f8f73','#6a4fb3','#b5532a'];
+const bars=document.querySelector('.bars');bars.innerHTML=S.map((s,i)=>'<span style="--k:'+K[i%6]+'">'+'<i></i>'.repeat(18)+'</span>').join('');
+let cur=S.map(()=>0),level=true,timer;
+const paint=()=>[...bars.children].forEach((b,i)=>{const k=12+Math.round((S[i][0]+cur[i]*MM.STEP+14)/MM.STEP);[...b.children].forEach((e,j)=>e.classList.toggle('on',j<k));});
+const step=()=>{let left=false;cur=cur.map((c,i)=>{const g=level?MM.planSteps(S[i][0],S[i][1],-14).steps:0;if(c===g)return c;left=true;return c+Math.sign(g-c);});paint();return left;};
+const levels=()=>{clearInterval(timer);let hold=0;timer=setInterval(()=>{if(!step()&&++hold>22){hold=0;level=!level;}},100);};
+// claude-workflow: the commits of one night, by the hour, in the order they landed
+const night=document.querySelector('.night'),t0=Date.parse('2026-12-24T01:00'),dots=[];
+for(let h=0;h<27;h++){const s=document.createElement('span'),of=NIGHT.filter(n=>Math.floor((Date.parse(n[0])-t0)/36e5)===h);if(!of.length&&(h===14||h===15))s.innerHTML='<b></b>';of.forEach(()=>{const i=document.createElement('i');dots.push(i);s.append(i);});night.append(s);}
+let lit=dots.length,nt;dots.forEach(d=>d.classList.add('on'));
+const nights=()=>{clearInterval(nt);lit=0;dots.forEach(d=>d.classList.remove('on'));nt=setInterval(()=>{if(lit<dots.length)dots[lit++].classList.add('on');else clearInterval(nt);},22);};
+const active=d=>wide.matches?d.classList.contains('open'):seen.has(d);
+let was=new Set();
+function run(){doors.forEach(d=>{const on=moving&&active(d);d.querySelectorAll('video').forEach(v=>{if(on&&getComputedStyle(v).display!=='none')v.play().catch(()=>{});else v.pause();});
+  if(d.classList.contains('mm')&&on!==was.has(d)){if(on){level=!level;levels();}else{clearInterval(timer);level=true;while(step());}}
+  if(d.classList.contains('cw')&&on!==was.has(d)){if(on)nights();else{clearInterval(nt);dots.forEach(x=>x.classList.add('on'));}}
+  if(on)was.add(d);else was.delete(d);});still.textContent=moving?'Pause the motion':'Play the motion';}
+function open(d){if(d.classList.contains('open'))return;doors.forEach(x=>x.classList.toggle('open',x===d));run();}
+let hint;doors.forEach(d=>{d.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){clearTimeout(hint);hint=setTimeout(()=>open(d),70);}});d.addEventListener('pointerleave',()=>clearTimeout(hint));d.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))open(d);});
+  // a tap on a closed door opens it; a second one goes in
+  let tap=false;d.addEventListener('pointerdown',e=>{tap=e.pointerType!=='mouse'&&wide.matches&&!d.classList.contains('open');});d.addEventListener('click',e=>{if(tap){tap=false;e.preventDefault();open(d);}});});
+new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));run();},{threshold:.35}).observe(doors[0]);
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));run();},{threshold:.35});doors.slice(1).forEach(d=>io.observe(d));
+still.addEventListener('click',()=>{moving=!moving;run();});wide.addEventListener('change',run);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',run);while(step());run();
+</script></body></html>

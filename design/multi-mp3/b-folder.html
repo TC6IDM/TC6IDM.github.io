@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-MP3, direction B: the folder</title><meta name="description" content="Multi-MP3 keeps playlists downloaded as numbered, tagged songs. This page is one of its folders."><meta name="robots" content="noindex"><meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23006d8f'/%3E%3Cpath d='M6 13v6M11 9v14M16 6v20M21 10v12M26 13v6' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-display:swap;src:url("../../assets/fonts/bricolage.woff2") format('woff2')}
+:root{--bg:#f6f5f2;--ink:#171614;--soft:#e7e4dc;--teal:#006d8f;--m:clamp(16px,4vw,64px);--b:clamp(17px,.5vw + 14px,21px);--l:clamp(24px,2.2vw,36px);--xl:clamp(40px,6.4vw,104px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12110f;--ink:#f3f0e8;--soft:#262420;--teal:#6fdcec}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--b)/1.5 'Bricolage Grotesque',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure,ul,ol{margin:0;padding:0}ul,ol{list-style:none}img,video{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:9}
+h1,h2{font-weight:800;font-size:var(--xl);line-height:.92;letter-spacing:-.045em;text-wrap:balance}
+.clip{position:relative}.clip .d{display:none}@media (prefers-color-scheme:dark){.clip .l{display:none}.clip .d{display:block}}
+.clip button:focus-visible{outline-color:var(--ink);box-shadow:0 0 0 3px var(--bg)}.clip button{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:650;cursor:pointer}
+
+.file:last-child{padding-bottom:150px}
+h1,h2{font-size:clamp(34px,6.1vw,104px);overflow-wrap:break-word}
+.top{display:flex;align-items:center;gap:12px 28px;padding:18px var(--m);flex-wrap:wrap}
+.top b{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-.02em}.top b svg{color:var(--teal)}
+.top a{padding:10px 0}.top a:first-of-type{margin-left:auto}
+.cover{display:grid;gap:clamp(24px,4vw,64px);padding:clamp(16px,3vw,40px) var(--m) clamp(40px,6vw,88px);align-items:end}
+.cover h1{font-size:clamp(46px,8.4vw,150px)}.cover p{max-width:33em;margin-top:22px}
+@media (min-width:900px){.cover{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
+/* the folder: every file is a section, in its cover's colours */
+.file{background:var(--bgc);color:var(--fg);padding:clamp(28px,3.4vw,52px) var(--m) clamp(56px,8vw,128px)}
+.file h2 .n{font-weight:400}.file h2 .x{font-weight:400}
+.in{display:grid;gap:clamp(28px,5vw,88px);margin-top:clamp(28px,4vw,64px);align-items:start}
+.in p{max-width:34em}.in p+p{margin-top:1em}
+.shot{border-radius:10px;overflow:hidden}.ph{max-width:320px;border:7px solid var(--fg);border-radius:36px;overflow:hidden}
+@media (min-width:900px){.r{grid-template-columns:4fr 7fr}.l{grid-template-columns:7fr 4fr}.l>:first-child{order:2}.ph{justify-self:end}}
+@media (max-width:699px){.shot img{width:210%;max-width:none}.shot .clip video{width:210%;max-width:none}}
+/* the judge */
+.judge{display:grid;gap:4px;margin-top:22px}
+.judge li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:14px 18px;background:var(--fg);color:var(--bgc);position:relative}
+.judge li b{overflow-wrap:anywhere}.judge li small{font-size:16px;grid-column:1}.judge li .s{font-size:var(--l);font-weight:800;letter-spacing:-.03em;grid-row:1/3;grid-column:2;align-self:center;line-height:1}
+.judge li.no{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.want label{display:block;font-weight:700;font-size:var(--l);line-height:1.15;letter-spacing:-.03em}.want input{width:100%;height:44px;accent-color:var(--fg);margin:8px 0 0}
+.want p{margin-top:14px;min-height:3.2em}
+.nums{display:grid;gap:20px clamp(24px,4vw,64px)}@media (min-width:700px){.nums{grid-template-columns:repeat(2,1fr)}}@media (min-width:1100px){.nums{grid-template-columns:repeat(4,1fr)}}
+.nums b{display:block;font-size:var(--l);line-height:1.1;letter-spacing:-.03em}
+.file nav{display:flex;gap:8px 32px;flex-wrap:wrap;margin-top:clamp(40px,6vw,88px)}.file nav a{padding:10px 0;font-weight:700}
+/* the player: the page's own way through */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:4px 14px;padding:0 var(--m);height:72px}
+.player button{width:48px;height:48px;border:0;background:none;color:inherit;cursor:pointer;border-radius:50%;flex:none;display:grid;place-items:center}
+.player button:hover:not(:disabled){background:var(--bg);color:var(--ink)}.player button:disabled{opacity:.35;cursor:default}
+.player svg{width:24px;height:24px;fill:currentColor}
+.player .t{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.player .bar{position:absolute;left:0;right:0;top:0;height:6px;background:#8a877f}
+.player .bar i{display:block;height:100%;background:var(--bg);transform-origin:left;transform:scaleX(0)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><b><svg viewBox="0 0 28 24" width="28" height="24" aria-hidden="true"><path d="M2 9v6M7 5v14M12 1v22M17 6v12M22 3v18M27 9v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>multi-mp3</b><a href="../../">TC6IDM</a><a href="https://github.com/TC6IDM/Multi-MP3">Source on GitHub</a></header>
+<main id="main">
+<div class="cover" data-f="Multi-MP3"><img src="../../multi-mp3/img/cover-gym-rotation.webp" width="480" height="480" alt=""><div><h1>Your playlists, as files you keep.</h1><p>Multi-MP3 downloads playlists from Spotify, Apple Music, YouTube and SoundCloud as numbered, tagged songs in a folder on your own computer. This page is laid out like one: seven files, in order.</p></div></div>
+
+<section class="file" data-f="(0001) Paste a link" style="--bgc:#1b2250;--fg:#fbe6c4"><h2><span class="n">(0001)</span> Paste a link<span class="x">.m4a</span></h2>
+<div class="in r"><div><p>A playlist, an album, a channel, a single song. Switch one off without losing it, pick a speed, and press Download. No accounts and no keys.</p><p>Every run after the first only fetches what is missing, and a song in three playlists is downloaded once.</p></div><div class="ph"><picture><source media="(prefers-color-scheme: dark)" srcset="../../multi-mp3/img/phone-links-dark.webp"><img src="../../multi-mp3/img/phone-links-light.webp" width="640" height="1386" loading="lazy" alt="The Links tab on a phone: playlists with switches, each marked up to date or with songs to do, and a Download button."></picture></div></div></section>
+
+<section class="file" data-f="(0002) Four at once" style="--bgc:#f2613a;--fg:#1c0d06"><h2><span class="n">(0002)</span> Four at once<span class="x">.m4a</span></h2>
+<div class="in r"><div><p>The four services run side by side. Apple Music shares YouTube's pace; the others keep their own. Ten clean songs in a row and a service goes one song a minute faster. Told it is going too fast, it halves its pace, waits, and climbs again.</p><p>In this run, with demo events and an invented library, SoundCloud is sitting out its limit while Spotify carries on.</p></div><div class="shot"><div class="clip" data-clip><video class="l" muted loop playsinline preload="none" width="1280" height="800" poster="../../multi-mp3/img/live-light.webp" aria-label="A run in progress: SoundCloud counts down its rate limit while Spotify downloads."><source src="../../multi-mp3/img/live-light.webm" type="video/webm"><source src="../../multi-mp3/img/live-light.mp4" type="video/mp4"></video><video class="d" muted loop playsinline preload="none" width="1280" height="800" poster="../../multi-mp3/img/live-dark.webp" aria-label="A run in progress: SoundCloud counts down its rate limit while Spotify downloads."><source src="../../multi-mp3/img/live-dark.webm" type="video/webm"><source src="../../multi-mp3/img/live-dark.mp4" type="video/mp4"></video><button type="button">Pause</button></div></div></div></section>
+
+<section class="file" data-f="(0003) The right song" style="--bgc:#efddc5;--fg:#38231a"><h2><span class="n">(0003)</span> The right song<span class="x">.m4a</span></h2>
+<div class="in r"><div class="want"><label for="len">Looking for "Velvet Rain" by Mara Ellis, <output id="lo">3:24</output> long</label><input id="len" type="range" min="150" max="270" step="1" value="204"><p id="v" role="status"></p><p>Spotify and Apple Music name a song; the app has to find it. Results are scored on title, length and artist, and nothing under 0.70 is used. Move the length and watch who gets picked.</p></div><ol class="judge" id="judge"></ol></div></section>
+
+<section class="file" data-f="(0004) One volume" style="--bgc:#204d42;--fg:#eaf6dc"><h2><span class="n">(0004)</span> One volume<span class="x">.m4a</span></h2>
+<div class="in r"><div><p>Each song is measured the way broadcasters do it and brought to -14 LUFS by changing the gain written in every frame, in steps of 1.5 dB. Nothing is encoded again, and the change can be undone exactly.</p></div><div class="nums" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"><div><b>-7.9 LUFS</b>A loud song comes in here.</div><div><b>4 steps down</b>1.5 dB each, in the file itself.</div><div><b>-13.9 LUFS</b>As loud as the next one.</div></div></div></section>
+
+<section class="file" data-f="(0005) What it missed" style="--bgc:#d5263c;--fg:#fff"><h2><span class="n">(0005)</span> What it missed<span class="x">.m4a</span></h2>
+<div class="in l"><div><p>Some songs are gone, locked or never matched. Each is listed with its reason and links to look for it by hand, and one press tries them all again.</p></div><div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../multi-mp3/img/failed-dark.webp"><img src="../../multi-mp3/img/failed-light.webp" width="1640" height="1000" loading="lazy" alt="21 tracks that could not be downloaded, each with its reason and links to look for it by hand."></picture></div></div></section>
+
+<section class="file" data-f="(0006) Play it" style="--bgc:#2d3d52;--fg:#e3eef7"><h2><span class="n">(0006)</span> Play it<span class="x">.m4a</span></h2>
+<div class="in l"><div><p>The whole library plays in the browser, on a phone too, with covers and in playlist order. A song that leaves its playlist is set aside, not deleted.</p></div><div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="../../multi-mp3/img/library-dark.webp"><img src="../../multi-mp3/img/library-light.webp" width="1640" height="1130" loading="lazy" alt="The library: ten playlists with covers, progress bars, sizes and buttons to check for new songs."></picture></div></div></section>
+
+<section class="file" data-f="(0007) Open it up" style="--bgc:#ffcc5c;--fg:#171614"><h2><span class="n">(0007)</span> Open it up<span class="x">.m4a</span></h2>
+<div class="in"><div class="nums"><div><b>1,004 tests</b>For the pacing, the matching, the levelling and the page itself.</div><div><b>Python</b>One web page and one command line over the same engine.</div><div><b>Docker or Windows</b>A container, or an installer with an icon by the clock.</div><div><b>MIT licence</b>It stands on yt-dlp, spotdl and ffmpeg, and says so.</div></div>
+<p>Built by TC6IDM, alongside Claude Code. The library, songs and covers shown here are invented.</p></div><nav aria-label="Elsewhere"><a href="https://github.com/TC6IDM/Multi-MP3">Multi-MP3 on GitHub</a><a href="../../">Back to the portfolio</a></nav></section>
+</main>
+<div class="player" role="group" aria-label="Move through this page"><div class="bar"><i id="pb"></i></div><button type="button" id="prev" aria-label="Previous file"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM19 5v14L9.5 12z"/></svg></button><button type="button" id="next" aria-label="Next file"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5v14l9.5-7z"/></svg></button><span class="t" id="pt">Multi-MP3</span></div>
+<script src="../../multi-mp3/kit.js"></script><script>
+(function(){
+  // five invented uploads: what the app sees of each
+  var C=[{t:'Mara Ellis - Velvet Rain (Official Audio)',len:205,artist:true,official:true},{t:'Mara Ellis - Velvet Rain (Music Video)',len:226,artist:true},{t:'Mara Ellis - Velvet Rain (Live)',len:203,artist:true,title:.8,version:'live'},{t:'The Lanterns - Velvet Rain',len:201,artist:false,other:'The Lanterns'},{t:'Mara Ellis - Velvet Rain (Slowed + Reverb)',len:247,artist:true,title:2/3,version:'slowed'}];
+  var len=document.getElementById('len'),list=document.getElementById('judge');
+  function mmss(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+  function draw(){var w=+len.value,r=C.map(function(c){var s=MM.score(w,c);s.c=c;return s;}).sort(function(a,b){return b.score-a.score;}),top=r[0].score>=MM.ACCEPT;
+    document.getElementById('lo').textContent=mmss(w);len.setAttribute('aria-valuetext',mmss(w));
+    list.innerHTML=r.map(function(s,i){return '<li class="'+(top&&i===0?'':'no')+'"><b>'+s.c.t+'</b><small>'+mmss(s.c.len)+'; '+s.why+'</small><span class="s">'+s.score.toFixed(2)+'</span></li>';}).join('');
+    document.getElementById('v').textContent=top?'Picked: '+r[0].c.t+'.':'Nothing reaches 0.70, so nothing is downloaded.';}
+  len.addEventListener('input',draw);draw();
+  // the player
+  var F=[].slice.call(document.querySelectorAll('[data-f]')),pb=document.getElementById('pb'),pt=document.getElementById('pt'),prev=document.getElementById('prev'),next=document.getElementById('next'),at=0,q=false;
+  function place(){q=false;at=0;var line=innerHeight*.35;F.forEach(function(f,i){if(f.getBoundingClientRect().top<=line)at=i;});
+    if(scrollY>=document.documentElement.scrollHeight-innerHeight-2)at=F.length-1;
+    var h=document.documentElement,p=Math.min(1,Math.max(0,h.scrollTop/(h.scrollHeight-h.clientHeight)));pb.style.transform='scaleX('+p+')';pt.textContent=F[at].dataset.f+(at?'.m4a':'');prev.disabled=at===0;next.disabled=at===F.length-1;}
+  function go(d){var i=Math.min(F.length-1,Math.max(0,at+d));if(i)F[i].scrollIntoView();else scrollTo(0,0);}
+  prev.addEventListener('click',function(){go(-1);});next.addEventListener('click',function(){go(1);});
+  addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(place);}},{passive:true});addEventListener('resize',place);place();
+})();
+</script></body></html>
