@@ -1,11 +1,14 @@
 # TC6IDM.github.io: the portfolio
 
-A public GitHub Pages site that shows two private projects: **Ride The Bus**
-(a card game for Stake Engine) at `/ride-the-bus/` and **PTrainr** (a training
-app for coaches and clients, web + Android + iOS) at `/ptrainr/`, behind a
-short home page. Served at https://tc6idm.github.io/.
+A public GitHub Pages site that shows four projects behind a home page:
+**Ride The Bus** (a card game for Stake Engine) at `/ride-the-bus/`, **PTrainr**
+(a training app for coaches and clients, web + Android + iOS) at `/ptrainr/`,
+**Multi-MP3** (a playlist keeper) at `/multi-mp3/` and **claude-workflow** (the
+rules Claude Code works under) at `/claude-workflow/`. Served at
+https://tc6idm.github.io/.
 
-Both source repos are **private**. This one is **public**: everything committed
+The source of Ride The Bus and PTrainr is **private**; Multi-MP3 and
+claude-workflow are public repos. This one is **public**: everything committed
 here is readable by anyone, forever (git history keeps what a later commit
 deletes).
 
@@ -77,9 +80,11 @@ into `.claude/skills/` locally and gitignored.
 ## Layout
 
 ```
-index.html             the home page: who, the two projects, contact
+index.html             the home page: who, and a door to each of the four projects
 ride-the-bus/          the Ride The Bus page and its assets
 ptrainr/               the PTrainr page and its assets
+multi-mp3/             the Multi-MP3 page, its captures, and the app's own rules in kit.js
+claude-workflow/       the claude-workflow page; kit/ holds the guard's and the budget's own rules
 assets/                shared: fonts, the site's own CSS and JS
 design/                direction mock-ups and DECISIONS.md (published too: it is part of the story)
 captures-raw/          unedited captures (gitignored)
