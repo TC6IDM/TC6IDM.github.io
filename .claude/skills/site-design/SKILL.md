@@ -30,6 +30,18 @@ project's own design system for its colours and type: Ride The Bus's
 `design.md`. A project page borrows its project's identity; the home page and
 the frame around both are the portfolio's own.
 
+**The tools first.** The design skills named below are other people's work, so they are not in this public repo:
+each computer brings its own copies, git-ignored, at the versions claude-workflow lists. From this repo's root:
+
+```
+node ../claude-workflow/design/skills.mjs --repo . --install --into .claude/skills
+node ../claude-workflow/design/skills.mjs --repo . --install design-taste-frontend,high-end-visual-design --into .claude/skills
+node ../claude-workflow/design/skills.mjs --repo . --step 2     # what to read at a step
+```
+
+`impeccable` and `web-design-guidelines` come only when named the same way (the first downloads a program, the
+second fetches its rules at every run). Start a new session after installing, so they are listed.
+
 ### 1. Capture the real product (Sonnet)
 - **Ride The Bus:** from the monorepo, on the spare dev pair (`GAME_PORT=3002`,
   `REPLAY_PORT=3011`, the local replay RGS; never Stake): the `rtb-today-capture`
@@ -42,7 +54,7 @@ the frame around both are the portfolio's own.
 - Raw output goes to `captures-raw/` (gitignored); only encoded, checked files
   go under the page's folder.
 
-### 2. Audit what exists (`hallmark`, `design-taste-frontend` audit mode)
+### 2. Audit what exists (`hallmark`, `avoid-ai-design`, `design-taste-frontend` audit mode)
 Four to eight concrete findings, measured where possible. For a page that does
 not exist yet, audit the brief instead: what must a visitor understand in five
 seconds, in thirty, and what must they never think (a casino ad; a template).
