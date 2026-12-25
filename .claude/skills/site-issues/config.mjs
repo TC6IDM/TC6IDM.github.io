@@ -73,6 +73,9 @@ export const PLATFORM = {
   'platform:home': 'Home',
   'platform:ride-the-bus': 'Ride The Bus page',
   'platform:ptrainr': 'PTrainr page',
+  'platform:multi-mp3': 'Multi-MP3 page',
+  'platform:claude-workflow': 'claude-workflow page',
+  'platform:profile': 'GitHub profile',
   'platform:tooling': 'Tooling',
 };
 
@@ -86,6 +89,9 @@ export const LABELS = {
   'platform:home': ['1d76db', 'index.html and what every page shares'],
   'platform:ride-the-bus': ['b60205', 'ride-the-bus/: the page, its media and the demo'],
   'platform:ptrainr': ['0e8a16', 'ptrainr/: the page and its images'],
+  'platform:multi-mp3': ['5319e7', 'multi-mp3/: the page and its media'],
+  'platform:claude-workflow': ['c2570c', 'claude-workflow/: the page and its media'],
+  'platform:profile': ['006b75', 'The GitHub profile README and its pictures (the TC6IDM/TC6IDM repo)'],
   'platform:tooling': ['6e7781', '.claude/ skills and hooks, .github/'],
   'P0': ['b60205', 'Broken now'],
   'P1': ['d93f0b', 'Next up'],
