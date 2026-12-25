@@ -21,11 +21,11 @@ h1,h2{font-weight:800;font-size:var(--xl);line-height:.92;letter-spacing:-.045em
 .top b{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-.02em}.top b svg{color:var(--teal)}
 .top a{padding:10px 0}.top a:first-of-type{margin-left:auto}
 /* the desk: twelve songs, each block one 1.5 dB step */
-.hero{padding:clamp(20px,4vw,56px) var(--m) 0}
-.hero h1{font-size:clamp(46px,9.6vw,168px);max-width:9.5em}
-.hero p{max-width:33em;margin-top:clamp(16px,2vw,28px)}
-.desk{margin-top:clamp(28px,4vw,56px);position:relative}
-.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(3px,.5vw,8px);padding:0 var(--m);height:clamp(260px,42vw,560px);align-items:end}
+.hero{padding:clamp(12px,1.6vw,28px) var(--m) 0}
+.hero h1{font-size:clamp(46px,min(8vw,13svh),150px);max-width:11em}
+.hero p{max-width:46em;margin-top:clamp(14px,1.4vw,22px)}
+.desk{margin-top:clamp(12px,1.4vw,24px);position:relative}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(3px,.5vw,8px);padding:0 var(--m);height:clamp(240px,46svh,560px);align-items:end}
 .bars button{position:relative;height:100%;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column-reverse;gap:clamp(2px,.3vw,4px)}
 .bars i{flex:0 0 calc((100% - 17*clamp(2px,.3vw,4px))/18);background:var(--c);border-radius:3px;opacity:0;transform:scaleX(.3);transition:opacity .12s linear,transform .16s ease-out}
 .bars i.on{opacity:1;transform:none}

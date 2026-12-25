@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TC6IDM, home direction B: contact sheet</title><meta name="description" content="TC6IDM builds games, apps and tools: Ride The Bus, PTrainr, Multi-MP3 and claude-workflow."><meta name="robots" content="noindex"><meta name="color-scheme" content="light dark">
+<style>
+@font-face{font-family:'Archivo';src:url(../../assets/fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'Big Shoulders';src:url(../../assets/fonts/bigshoulders.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url(../../assets/fonts/bricolage.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible Next';src:url(../../ptrainr/fonts/atkinson-latin.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Overpass';src:url(../../assets/fonts/overpass.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#f1ece2;--ink:#171512;--m:clamp(16px,3.4vw,56px)}
+@media (prefers-color-scheme:dark){:root{--bg:#12110f;--ink:#f1ece2}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 'Overpass',system-ui,sans-serif}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}img,video{display:block}
+a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:9}
+.rtb h2{font:900 1em/.86 'Big Shoulders','Overpass',sans-serif;letter-spacing:-.02em}
+.pt h2{font:800 1em/.92 'Atkinson Hyperlegible Next',sans-serif;letter-spacing:-.04em}
+.mm h2{font:800 1em/.92 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em}
+.cw h2{font:800 .84em/.95 'Archivo',sans-serif;font-stretch:112%;letter-spacing:-.04em}
+.rtb{--c:#0e2e1e;--t:#f5d78c}.pt{--c:#3659e3;--t:#fff}.mm{--c:#ffcc5c;--t:#171614}.cw{--c:#0d1720;--t:#e9eff2}
+
+.me{padding:clamp(20px,3vw,44px) var(--m);display:grid;gap:14px 60px;align-items:end}
+.me h1{font:900 clamp(96px,23vw,400px)/.76 'Big Shoulders','Overpass',sans-serif;letter-spacing:-.03em;margin-left:-.03em}
+.me p{font-size:clamp(20px,1.7vw,28px);line-height:1.25;font-weight:600;max-width:24em}
+.me a{font-weight:700;padding:8px 0;display:inline-block}
+@media (min-width:1000px){.me{grid-template-columns:auto 1fr}}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px}
+.title{background:var(--c);color:var(--t);grid-column:1/-1;position:relative;padding:20px var(--m) 24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.title h2{font-size:clamp(50px,5.2vw,92px)}.title h2 a{text-decoration:none}.title h2 a::after{content:"";position:absolute;inset:0}
+.title:has(a:hover) h2 a{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em}
+.title p{max-width:28em}
+.fr{display:contents}.fr li{aspect-ratio:4/3;min-width:0}
+.fr button{display:block;width:100%;height:100%;padding:0;border:0;cursor:zoom-in;overflow:hidden;background:var(--c);color:var(--t)}
+.fr img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.fr button:hover img{opacity:.86}
+.tx{text-align:left;padding:clamp(14px,1.6vw,28px)!important;font-family:'Archivo',sans-serif;display:flex!important;flex-direction:column;justify-content:space-between;gap:10px}
+.tx b{font-size:clamp(28px,3vw,54px);line-height:.95;font-stretch:115%;font-weight:850;letter-spacing:-.03em}.tx span{font-size:clamp(16px,1.1vw,19px);line-height:1.35}
+.tx.g{background:#22c06c;color:#04130a}.tx.y{background:#ffc21a;color:#171000}.tx.r{background:#c91f28;color:#fff}.tx.k{background:#25323d;color:#fff}
+@media (min-width:1000px){.row{grid-template-columns:2fr repeat(4,minmax(0,1.5fr))}.title{grid-column:auto;padding:22px clamp(18px,1.8vw,32px) 24px var(--m)}.row:nth-child(even){grid-template-columns:repeat(4,minmax(0,1.5fr)) 2fr}.row:nth-child(even) .title{order:2;padding-left:clamp(18px,1.8vw,32px)}.fr li{aspect-ratio:auto;height:clamp(230px,21vw,420px)}}
+dialog{border:0;padding:0;background:var(--c,#111);color:var(--t,#fff);width:min(1100px,94vw);max-height:92svh;overflow:auto}
+dialog::backdrop{background:#000c}
+dialog .big{display:grid;place-items:center}dialog .big img{max-width:100%;max-height:74svh;width:auto;height:auto}dialog .big .tx{width:100%;min-height:46svh;padding:8%!important}dialog .big .tx b{font-size:clamp(48px,8vw,120px)}dialog .big .tx span{font-size:clamp(20px,2vw,28px)}
+dialog .bar{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:12px 20px}dialog .bar p{flex:1 1 14em;font-weight:600}
+dialog button{min-height:44px;min-width:44px;padding:0 14px;border:0;background:var(--t);color:var(--c);font-weight:800;cursor:pointer}
+.foot{display:flex;flex-wrap:wrap;gap:6px 40px;padding:36px var(--m) 56px}.foot p{flex:1 1 24em;max-width:46em}.foot a{padding:10px 0;font-weight:700}
+</style></head><body>
+<a class="skip" href="#sheet">Skip to the projects</a>
+<header class="me"><h1>TC6IDM</h1><div><p>I build games, apps and tools, from the maths and the data model through to the last screen. These are frames from four of them.</p></div></header>
+<main id="sheet">
+<section class="row rtb"><div class="title"><h2><a href="../../ride-the-bus/">Ride The Bus</a></h2><p>A four-guess card game for the Stake Engine platform. In development.</p></div><ul class="fr">
+<li><button type="button" data-cap="The table before a deal, on demo money."><img src="img/rtb-board.webp" alt="The Ride The Bus table: four face-down cards and the guess buttons." loading="lazy" style="object-position:50% 50%"></button></li>
+<li><button type="button" data-cap="The practice round: the Floorman explains one guess at a time."><img src="img/rtb-practice.webp" alt="Two cards turned in a practice round, with a note reading Higher. Right!" loading="lazy"></button></li>
+<li><button type="button" data-cap="Three of the five families in the mode picker."><img src="img/rtb-modes.webp" alt="Second Chance, Classic and Last Stop in the mode picker." loading="lazy"></button></li>
+<li><button type="button" data-cap="The top of the ladder on a Classic ride, on demo money."><img src="img/rtb-takeover.webp" alt="Four cards fanned over the takeover board." loading="lazy"></button></li></ul></section>
+<section class="row pt"><div class="title"><h2><a href="../../ptrainr/">PTrainr</a></h2><p>A training app for coaches and the people they train, on the web, Android and iOS. In a private pilot.</p></div><ul class="fr">
+<li><button type="button" data-cap="A bench press being logged: warm-up sets, then two new bests."><img src="../../ptrainr/img/app-logger-reps-day.webp" alt="The workout logger with sets ticked green and two gold trophies." loading="lazy" style="object-position:50% 28%"></button></li>
+<li><button type="button" data-cap="A four-week program, as the coach builds it."><img src="../../ptrainr/img/coach-program-day.webp" alt="A program called Strength block laid out by week and day." loading="lazy"></button></li>
+<li><button type="button" data-cap="Weight against a goal, in the Night theme."><img src="../../ptrainr/img/app-progress-night.webp" alt="A falling weight chart with a dashed goal line." loading="lazy" style="object-position:50% 42%"></button></li>
+<li><button type="button" data-cap="Three weekly check-ins, as the coach reads them."><img src="../../ptrainr/img/coach-checkin-coach-day.webp" alt="Weekly check-ins with energy, sleep and training scores." loading="lazy" style="object-position:0 60%"></button></li></ul></section>
+<section class="row mm"><div class="title"><h2><a href="../multi-mp3/a-level.html">Multi-MP3</a></h2><p>Keeps playlists as tagged songs in a folder, all at one volume. Open source.</p></div><ul class="fr">
+<li><button type="button" data-cap="A playlist playing in the browser. The songs and the cover are invented."><img src="../multi-mp3/img/phone-playlist-light.webp" alt="A playlist with its cover, Play all, and numbered songs." loading="lazy" style="object-position:50% 8%"></button></li>
+<li><button type="button" data-cap="A run in progress, on demo events: one service is waiting out its rate limit."><img src="../multi-mp3/img/live-dark.webp" alt="Four services downloading side by side." loading="lazy" style="object-position:0 0"></button></li>
+<li><button type="button" data-cap="The library, with what is done and what is left."><img src="../multi-mp3/img/library-light.webp" alt="Ten playlists with covers and progress bars." loading="lazy" style="object-position:0 0"></button></li>
+<li><button type="button" data-cap="What it could not get, and why."><img src="../multi-mp3/img/failed-dark.webp" alt="A list of tracks that could not be downloaded, with reasons." loading="lazy" style="object-position:0 0"></button></li></ul></section>
+<section class="row cw"><div class="title"><h2><a href="../claude-workflow/a-signals.html">claude-workflow</a></h2><p>The rules Claude works under when it works through the night alone. Open source.</p></div><ul class="fr">
+<li><button type="button" class="tx g" data-cap="The verdict before every issue, from how much of the usage limit is left."><b>GO</b><span>Take the next issue.</span></button></li>
+<li><button type="button" class="tx k" data-cap="Counted from the public commit log."><b>193</b><span>issues in 27 hours on Multi-MP3, from 24 December 2026.</span></button></li>
+<li><button type="button" class="tx y" data-cap="A real question from that night, asked at 01:34 and passed over at 01:49."><b>P1</b><span>No answer in 15 minutes: the sprint skips it for now.</span></button></li>
+<li><button type="button" class="tx r" data-cap="What the guard says to gh pr merge."><b>Refused</b><span>A sprint never merges.</span></button></li></ul></section>
+</main>
+<footer class="foot"><p>I built Ride The Bus, Multi-MP3 and claude-workflow on my own, alongside Claude Code, and PTrainr with Bora. People, songs and balances in these frames are invented.</p><a href="https://github.com/TC6IDM">GitHub: TC6IDM</a></footer>
+<dialog id="big" aria-labelledby="cap"><div class="big"></div><div class="bar"><p id="cap"></p><button type="button" data-d="-1">Previous</button><button type="button" data-d="1">Next</button><button type="button" data-d="0">Close</button></div></dialog>
+<script>
+(function(){
+  var D=document.getElementById('big'),box=D.querySelector('.big'),F=[].slice.call(document.querySelectorAll('.fr button')),at=0;
+  function show(i){at=(i+F.length)%F.length;var b=F[at],img=b.querySelector('img');D.className=b.closest('.row').className.replace('row','').trim();box.innerHTML='';
+    if(img){var n=new Image();n.src=img.src;n.alt=img.alt;box.appendChild(n);}else{var d=document.createElement('div');d.className=b.className;d.innerHTML=b.innerHTML;box.appendChild(d);}
+    document.getElementById('cap').textContent=b.dataset.cap;}
+  F.forEach(function(b,i){b.addEventListener('click',function(){show(i);D.showModal();});});
+  D.addEventListener('click',function(e){var d=e.target.dataset&&e.target.dataset.d;if(e.target===D||d==='0')D.close();else if(d)show(at+(+d));});
+  D.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1);});
+  D.addEventListener('close',function(){F[at].focus();});
+})();
+</script></body></html>
