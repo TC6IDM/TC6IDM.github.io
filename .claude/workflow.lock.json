@@ -1,6 +1,6 @@
 {
-  "version": "0.40.0",
-  "commit": "f726b23",
+  "version": "0.40.1",
+  "commit": "3946f85",
   "prefix": "site",
   "design": false,
   "syncedAt": "2026-12-25",
@@ -20,8 +20,8 @@
     ".claude/skills/site-issues/work.mjs": "102b6c66d20610f9",
     ".claude/skills/site-sprint/keep-awake.mjs": "e318a69648fb3827",
     ".claude/skills/site-sprint/others.mjs": "7a22864259ae09bc",
-    ".claude/skills/site-sprint/sprint.mjs": "6457f2d6834e81fa",
-    ".claude/skills/site-sprint/verdict.mjs": "e4b310ba6a89b235",
+    ".claude/skills/site-sprint/sprint.mjs": "2289de184018af31",
+    ".claude/skills/site-sprint/verdict.mjs": "904bc51970524734",
     ".claude/hooks/guard-rules.mjs": "d226e7e47c8e5d42",
     ".claude/hooks/guard.mjs": "63008f18d1a6b441",
     ".claude/hooks/permission-rules.mjs": "e899dc73848386ff",
@@ -33,13 +33,13 @@
     ".claude/tests/guard.test.mjs": "7485f2294b41bf07",
     ".claude/tests/inbox.test.mjs": "c123a05d311dc85c",
     ".claude/tests/permission.test.mjs": "907dbf68abf07d7c",
-    ".claude/tests/sprint.test.mjs": "cae405fa30ad5ff8",
+    ".claude/tests/sprint.test.mjs": "773ad1eb4fce1758",
     ".claude/skills/site-sprint/repo.mjs": "c88a230a0e054bce",
     ".claude/hooks/repo.mjs": "efc1a2745356f4de",
-    ".claude/skills/site-issues/SKILL.md": "d123eec8ddf78937",
-    ".claude/skills/site-sprint/SKILL.md": "eed997e525278d52",
+    ".claude/skills/site-issues/SKILL.md": "132e8918843288d2",
+    ".claude/skills/site-sprint/SKILL.md": "204b7ad2c86d17e2",
     ".claude/skills/site-workflow-sync/SKILL.md": "ad9fc0b4e6320018",
     ".claude/skills/site-new-skill/SKILL.md": "ce1eb6ad8c27fc37",
-    ".claude/skills/site-untangle/SKILL.md": "2d7efb2836c38937"
+    ".claude/skills/site-untangle/SKILL.md": "b047b327765753f1"
   }
 }
