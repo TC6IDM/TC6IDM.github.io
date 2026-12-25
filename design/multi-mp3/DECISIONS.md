@@ -23,3 +23,7 @@
 
 ## 2026-12-25, the pick
 - **The owner picked A, level.** It is `/multi-mp3/` now. Its pictures and `kit.js` moved there, and both mock-ups read them from there.
+
+## 2026-12-25, evening: the app's redesign
+- Multi-MP3#270 redesigned the app's screens after the first captures. Every picture and clip in `/multi-mp3/img/` was taken again from its commit 2e5979c, on the same invented library.
+- The levelling and match scores in `kit.js` did not change. The page now says that near misses can be picked by hand, and gives the test count of that commit (1,115, written as "more than 1,100").
