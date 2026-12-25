@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claude-workflow: 27 hours, minute by minute</title>
+<meta name="description" content="One real sprint by Claude Code on a public repository, written out as a timetable: 193 issues in 27 hours, and the rules that stopped it, at the minute each one acted.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101b33'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 10v6l4 3' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/sofia-sans-xc.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Sofia XC';src:url(../../assets/fonts/sofia-sans-xc.woff2) format('woff2');font-weight:1 1000;font-display:swap}
+@font-face{font-family:'Hanken';src:url(../../assets/fonts/hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--m:clamp(18px,4vw,64px);--num:'Sofia XC','Arial Narrow',sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#101b33}
+body{margin:0;font:450 18px/1.5 'Hanken',system-ui,sans-serif;color:#eaeef7;background:#101b33}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:var(--m);top:12px;background:#fff;color:#101b33;padding:10px 16px;z-index:9}
+.wrap{max-width:1480px;margin-inline:auto;padding-inline:var(--m)}
+h1,h2,h3,p{margin:0}
+h1,h2,.clock{font-family:var(--num);font-weight:820;letter-spacing:-.015em}
+h1{font-size:clamp(72px,14.6vw,248px);line-height:.8;text-wrap:balance}
+.top{padding-block:20px}
+.top a{display:inline-block;padding:8px 0;text-decoration:none;font-weight:650}
+.top b{margin-right:16px;font-weight:750}
+.intro{padding-block:clamp(28px,6vw,96px) clamp(56px,8vw,120px)}
+.intro p{font-size:clamp(20px,1.7vw,26px);line-height:1.42;max-width:33em;margin-top:clamp(24px,3vw,44px)}
+/* one block an hour, in the colour of the sky over Toronto at that hour */
+.hour{--bg:#101b33;--fg:#eaeef7;--soft:#b6c1da;--bar:#ffd25e;background:var(--bg);color:var(--fg)}
+.hour.dawn1{--bg:#2a3763;--soft:#ccd4ea}.hour.dawn2{--bg:#5c5688;--soft:#e4e0f2}
+.hour.sunrise{--bg:#f6c79a;--fg:#24140a;--soft:#5b3a22;--bar:#8f2f12}
+.hour.day{--bg:#dbe9f3;--fg:#0f2030;--soft:#3b5265;--bar:#0b5c93}
+.hour.noon{--bg:#c4ddec;--fg:#0f2030;--soft:#344c5f;--bar:#0b4f80}
+.hour.dusk{--bg:#eba25c;--fg:#201005;--soft:#4c2b12;--bar:#7a1f14}
+.hour.dusk2{--bg:#6d3651;--fg:#fbeef0;--soft:#ebcad4}
+@media (prefers-color-scheme:dark){
+  .hour.sunrise{--bg:#7a4a33;--fg:#fdf0e4;--soft:#f0d3bd;--bar:#ffd25e}
+  .hour.day{--bg:#1f4058;--fg:#edf5fa;--soft:#bcd3e2;--bar:#ffd25e}
+  .hour.noon{--bg:#28506c;--fg:#f0f7fb;--soft:#c8dce8;--bar:#ffd25e}
+  .hour.dusk{--bg:#7d4320;--fg:#fff1e3;--soft:#f2d2b4;--bar:#ffd25e}
+}
+.hour .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 48px;padding-block:clamp(26px,3vw,44px)}
+.clock{font-size:clamp(80px,13vw,220px);line-height:.78;font-variant-numeric:tabular-nums}
+@media (min-width:900px){.hour .wrap{grid-template-columns:clamp(170px,21vw,330px) minmax(0,1fr)}.clock{position:sticky;top:26px;align-self:start}}
+.run{list-style:none;margin:0;padding:0}
+.run li{display:grid;grid-template-columns:62px minmax(0,1fr) 92px;gap:0 18px;padding:7px 0;align-items:baseline}
+.run time{font-family:var(--num);font-weight:760;font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums}
+.run a{display:inline-block;padding:1px 0;text-decoration:none;font-weight:560;line-height:1.35}
+.run a:hover{text-decoration:underline}
+.cost{height:8px;align-self:center;background:var(--bar);border-radius:4px;width:calc(var(--c)*8px);min-width:4px}
+@media (max-width:620px){.run li{grid-template-columns:52px minmax(0,1fr);gap:0 12px}.cost{grid-column:2;margin-top:5px}.run a{font-size:17px}}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--num);font-size:30px;width:62px;margin-right:18px;line-height:1}
+details[open] summary::before{content:"\2212"}
+@media (max-width:620px){details summary::before{width:52px;margin-right:12px}}
+/* a rule, at the minute it acted */
+.rule{background:var(--fg);color:var(--bg);padding:clamp(22px,2.6vw,40px);margin:14px 0 18px;display:grid;gap:14px}
+.rule h2{font-size:clamp(40px,5vw,84px);line-height:.88}
+.rule p{max-width:40em}
+.rule .stamp{font-family:var(--num);font-weight:760;font-size:28px;line-height:1}
+.none{color:var(--soft);font-weight:560;align-self:center}
+/* tools inside the rules */
+.tool{display:grid;gap:12px;margin-top:6px}
+.tool label{font-weight:680}
+.tool input[type=text]{display:block;width:100%;height:56px;margin-top:6px;border:0;border-radius:0;padding:0 16px;background:var(--bg);color:var(--fg);font:500 17px ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace}
+.tool .picks{display:flex;flex-wrap:wrap;gap:8px}
+.tool button{min-height:44px;border:0;padding:6px 14px;background:var(--soft);color:var(--bg);font:500 15px ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace;cursor:pointer}
+.tool button[aria-pressed=true]{background:var(--bg);color:var(--fg)}
+.tool output{font-variant-numeric:tabular-nums}
+.tool input[type=range]{width:min(100%,560px);height:44px;margin:0;accent-color:var(--bg)}
+.out{font-family:var(--num);font-weight:800;font-size:clamp(34px,3.6vw,58px);line-height:.95}
+.why{min-height:3em}
+.end{background:#101b33;padding-block:clamp(80px,12vw,180px)}
+.end h2{font-size:clamp(56px,9.6vw,164px);line-height:.84;text-wrap:balance}
+.end ul{margin:clamp(24px,3vw,44px) 0 0;padding:0;list-style:none;columns:2;column-gap:56px;max-width:1000px;font-size:clamp(19px,1.6vw,24px);font-weight:600}
+.end li{break-inside:avoid;padding:6px 0}
+@media (max-width:700px){.end ul{columns:1}}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;background:#ffd25e;color:#101b33;font-weight:750;text-decoration:none}
+.btn.two{background:#2a3763;color:#eaeef7}
+.btn:hover{background:#fff;color:#101b33}
+footer{background:#0a1224;padding:36px 0 52px}
+footer nav a{display:inline-block;font-weight:650;padding:10px 0;margin-right:28px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the timetable</a>
+<header class="top wrap"><b>claude-workflow</b><a href="../../">TC6IDM</a></header>
+<div class="intro wrap">
+  <h1>01:27. Claude starts work.</h1>
+  <p>This is one real sprint on Multi-MP3, a public project of mine: 193 issues in 27 hours, starting on 24 December 2026. Every line is a commit you can open. Where a rule from claude-workflow stepped in, it is printed at the minute it acted.</p>
+</div>
+<main id="main"></main>
+<section class="end"><div class="wrap">
+  <h2>In the morning, a person decides.</h2>
+  <ul><li>A sprint never merges its own work.</li><li>It never pushes to main or forces a push.</li><li>It never closes an issue.</li><li>It never starts on a stranger's issue without a yes.</li><li>It never sends a message to a person.</li><li>Its questions wait on one pull request.</li></ul>
+  <p style="margin-top:32px;max-width:38em">The same rules run five projects of mine. A rule is changed once, tested, and sent to each as a pull request: 55 versions since 19 November 2026.</p>
+  <div class="act"><a class="btn" href="https://github.com/TC6IDM/claude-workflow">Read the source on GitHub</a><a class="btn two" href="https://github.com/TC6IDM/Multi-MP3/pull/270">Open this sprint</a></div>
+</div></section>
+<footer><div class="wrap"><nav aria-label="Elsewhere"><a href="../../">Back to the portfolio</a><a href="https://github.com/TC6IDM">GitHub: TC6IDM</a></nav><p>Built by TC6IDM alongside Claude Code.</p></div></footer>
+<template id="r-ask"><div class="rule"><span class="stamp">01:49</span><h2>Nobody answered. It moved on.</h2><p>At 01:34 a step needed permission, so the question went on the pull request. Fifteen minutes later the sprint skipped that step and carried on. A yes in the morning puts it back.</p></div></template>
+<template id="r-guard"><div class="rule"><span class="stamp">Every commit</span><h2>The guard reads each git command first.</h2><p>This is the hook's own file, running in your browser. Try to get past it, as a sprint on its own branch.</p>
+<div class="tool"><label>Command<input type="text" id="cmd" value="gh pr merge 270" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="picks" id="picks"></div><div role="status"><p class="out" id="gd"></p><p class="why" id="gr"></p></div></div></div></template>
+<template id="r-stop"><div class="rule"><span class="stamp">11:20</span><h2>96% of the window. Stop.</h2><p>Before each issue the sprint reads how much of the five-hour limit is used. At 96% it pushes everything and waits for the reset. Move the line and see what it would do.</p>
+<div class="tool"><label>Five-hour window used: <output id="so">96</output>%<br><input id="s" type="range" min="0" max="100" value="96"></label><p class="out" id="v" role="status"></p></div></div></template>
+<template id="r-week"><div class="rule"><span class="stamp">14:29</span><h2>The week is 97% used. It waits.</h2><p>It saved its work and stopped. The weekly limit reset at 17:00, and the next commit is at 17:05.</p></div></template>
+<script type="module">
+import { judge } from './kit/verdict.js';
+import { decide } from './kit/guard-rules.js';
+import { NIGHT } from './kit/night.js';
+const $=id=>document.getElementById(id), main=$('main'), at=t=>Date.parse(t+':00Z'), t0=at('2026-12-24T01:00');
+/* Toronto, 24 December: sunrise 07:49, sunset 16:45 */
+const SKY={5:'dawn1',6:'dawn1',7:'dawn2',8:'sunrise',9:'day',10:'day',11:'noon',12:'noon',13:'noon',14:'day',15:'day',16:'dusk',17:'dusk2',18:'dawn1'};
+const RULE={0:'r-ask',2:'r-guard',10:'r-stop',13:'r-week'};
+const row=([t,n,s,c])=>{const li=document.createElement('li'),tm=document.createElement('time'),a=document.createElement('a'),b=document.createElement('span');
+  tm.textContent=t.slice(11);tm.dateTime=t+'-05:00';a.href='https://github.com/TC6IDM/Multi-MP3/issues/'+n;a.textContent=s;li.append(tm,a);
+  if(c!=null){b.className='cost';b.style.setProperty('--c',c);b.title=c?c+'% of a five-hour window':'under 1% of a five-hour window';li.append(b);}return li;};
+for(let h=0;h<27;h++){
+  const hour=(1+h)%24, list=NIGHT.filter(n=>Math.floor((at(n[0])-t0)/36e5)===h);
+  if(!list.length&&hour!==15)continue;
+  const s=document.createElement('section');s.className='hour '+(SKY[hour]||'');
+  s.innerHTML='<div class="wrap"><p class="clock">'+String(hour).padStart(2,'0')+'</p><div></div></div>';
+  s.setAttribute('aria-label',hour+' o\'clock');const box=s.querySelector('.wrap>div');
+  const ul=document.createElement('ul');ul.className='run';ul.append(...list.slice(0,5).map(row));
+  if(list.length)box.append(ul);else box.innerHTML='<p class="none">15:00 to 17:00. Nothing runs.</p>';
+  if(list.length>5){const d=document.createElement('details'),m=document.createElement('summary'),u2=document.createElement('ul');m.textContent=(list.length-5)+' more in this hour';u2.className='run';u2.append(...list.slice(5).map(row));d.append(m,u2);box.append(d);}
+  if(RULE[h])box.append($(RULE[h]).content.cloneNode(true));
+  main.append(s);
+}
+const SAY={GO:'Go: take the next issue.',SMALL:'Small issues only.',WRAP:'Start nothing new.',STOP:'Stop, and wait for the reset.'};
+const sig=()=>{$('so').textContent=$('s').value;const v=SAY[judge(+$('s').value,0)];if($('v').textContent!==v)$('v').textContent=v;};$('s').oninput=sig;sig();
+const TRY=['git commit -m "Fix (#12)"','git push origin main','git push --force','gh pr merge 270'],OUT={allow:'Allowed.',ask:'Asks the owner first.',deny:'Refused.'};
+$('picks').append(...TRY.map(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{$('cmd').value=c;guard();};return b;}));
+function guard(){const now=Date.now(),iso=new Date(now).toISOString(),cmd=$('cmd').value,r=decide(cmd,{branch:'sprint/tonight',state:{branch:'sprint/tonight',startedAt:iso,readings:[{at:iso}],pr:270},now,name:'this project',prefix:'the'});
+  $('gd').textContent=r?OUT[r.decision]:'Not the guard\'s business.';$('gr').textContent=r?r.reason:'Nothing here commits, pushes or merges.';[...$('picks').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===cmd));}
+$('cmd').oninput=guard;guard();
+</script>
+</body>
+</html>
