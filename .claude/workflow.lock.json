@@ -1,9 +1,9 @@
 {
-  "version": "0.40.1",
-  "commit": "3946f85",
+  "version": "0.41.0",
+  "commit": "f840754",
   "prefix": "site",
   "design": false,
-  "syncedAt": "2026-12-25",
+  "syncedAt": "2026-12-27",
   "files": {
     ".claude/skills/site-issues/blocked-sheet.mjs": "6fc2106e8f2ce305",
     ".claude/skills/site-issues/board-cache.mjs": "eb829bd81ea2400d",
@@ -20,9 +20,9 @@
     ".claude/skills/site-issues/work.mjs": "102b6c66d20610f9",
     ".claude/skills/site-sprint/keep-awake.mjs": "e318a69648fb3827",
     ".claude/skills/site-sprint/others.mjs": "7a22864259ae09bc",
-    ".claude/skills/site-sprint/sprint.mjs": "2289de184018af31",
+    ".claude/skills/site-sprint/sprint.mjs": "8d2dc53ffa2a727c",
     ".claude/skills/site-sprint/verdict.mjs": "904bc51970524734",
-    ".claude/hooks/guard-rules.mjs": "d226e7e47c8e5d42",
+    ".claude/hooks/guard-rules.mjs": "b4de8bd27f3c0a0b",
     ".claude/hooks/guard.mjs": "63008f18d1a6b441",
     ".claude/hooks/permission-rules.mjs": "e899dc73848386ff",
     ".claude/hooks/permission.mjs": "1c0c7aa4dcc05d1c",
@@ -30,16 +30,16 @@
     ".claude/tests/blocked.test.mjs": "4abb22bde75160fb",
     ".claude/tests/board.test.mjs": "c0d35507656e70e8",
     ".claude/tests/gh.test.mjs": "724560135a572935",
-    ".claude/tests/guard.test.mjs": "7485f2294b41bf07",
+    ".claude/tests/guard.test.mjs": "39d5970499d5acef",
     ".claude/tests/inbox.test.mjs": "c123a05d311dc85c",
     ".claude/tests/permission.test.mjs": "907dbf68abf07d7c",
     ".claude/tests/sprint.test.mjs": "773ad1eb4fce1758",
     ".claude/skills/site-sprint/repo.mjs": "c88a230a0e054bce",
     ".claude/hooks/repo.mjs": "efc1a2745356f4de",
-    ".claude/skills/site-issues/SKILL.md": "132e8918843288d2",
-    ".claude/skills/site-sprint/SKILL.md": "204b7ad2c86d17e2",
+    ".claude/skills/site-issues/SKILL.md": "cba8e0f3950ce1e8",
+    ".claude/skills/site-sprint/SKILL.md": "d41b4a75e8e536f7",
     ".claude/skills/site-workflow-sync/SKILL.md": "ad9fc0b4e6320018",
     ".claude/skills/site-new-skill/SKILL.md": "ce1eb6ad8c27fc37",
-    ".claude/skills/site-untangle/SKILL.md": "b047b327765753f1"
+    ".claude/skills/site-untangle/SKILL.md": "8f1df69ae88fdb1c"
   }
 }
