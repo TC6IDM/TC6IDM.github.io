@@ -1,9 +1,9 @@
 {
-  "version": "0.41.0",
-  "commit": "f840754",
+  "version": "0.42.0",
+  "commit": "d921fa3",
   "prefix": "site",
   "design": false,
-  "syncedAt": "2026-12-27",
+  "syncedAt": "2026-12-28",
   "files": {
     ".claude/skills/site-issues/blocked-sheet.mjs": "6fc2106e8f2ce305",
     ".claude/skills/site-issues/board-cache.mjs": "eb829bd81ea2400d",
@@ -36,10 +36,10 @@
     ".claude/tests/sprint.test.mjs": "773ad1eb4fce1758",
     ".claude/skills/site-sprint/repo.mjs": "c88a230a0e054bce",
     ".claude/hooks/repo.mjs": "efc1a2745356f4de",
-    ".claude/skills/site-issues/SKILL.md": "cba8e0f3950ce1e8",
-    ".claude/skills/site-sprint/SKILL.md": "d41b4a75e8e536f7",
+    ".claude/skills/site-issues/SKILL.md": "6aa42328dd567cc7",
+    ".claude/skills/site-sprint/SKILL.md": "8558cc0f714b597b",
     ".claude/skills/site-workflow-sync/SKILL.md": "ad9fc0b4e6320018",
     ".claude/skills/site-new-skill/SKILL.md": "ce1eb6ad8c27fc37",
-    ".claude/skills/site-untangle/SKILL.md": "8f1df69ae88fdb1c"
+    ".claude/skills/site-untangle/SKILL.md": "0463370b48b759b2"
   }
 }
